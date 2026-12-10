@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { works } from "@/content/site";
+import { featuredWorks as works } from "@/content/site"; // 메인은 대표작만
 import { WorkCard } from "./work/WorkCard";
 import { WorkModal } from "./work/WorkModal";
 import { Filter, type FilterValue } from "./work/Filter";

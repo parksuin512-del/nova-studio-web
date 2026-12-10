@@ -86,6 +86,19 @@ export const works: Work[] = [
   { title: "중고차 광고 숏츠", sub: "아반떼 AD", type: "광고", category: "중고차", image: "/images/w-avante.webp", video: "/videos/w-avante.mp4", duration: "01:24", ratio: "9:16" },
 ];
 
+// 메인 Selected Work 대표작 (노바 승인 2026-12-11: 메인은 8편만, 나머지는 /work). 순서대로 노출
+const featuredVideos = [
+  "/videos/w-avante.mp4",
+  "/videos/w-tax-ai.mp4",
+  "/videos/w-labor-cctv.mp4",
+  "/videos/w-tesla.mp4",
+  "/videos/w-tax-ad.mp4",
+  "/videos/w-labor-report.mp4",
+  "/videos/w-tax-waste.mp4",
+  "/videos/w-labor-5ppl.mp4",
+];
+export const featuredWorks: Work[] = featuredVideos.flatMap((v) => works.filter((w) => w.video === v));
+
 export const strengths = [
   { ko: "업종·타깃 맞춤 기획", text: "누가 보는 영상인지부터 정합니다. 업종과 고객이 실제로 궁금해하는 주제로 기획합니다." },
   { ko: "전문 지식을 담은 대본", text: "세무, 의료, 자동차처럼 설명이 필요한 분야도 정확하게, 말하듯 쉽게 씁니다." },
