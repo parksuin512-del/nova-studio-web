@@ -23,6 +23,7 @@ export default async function AdminDetail({ params }: PageProps<"/admin/[id]">) 
     ["필요한 서비스", it.services.join(", ") || "-"],
     ["희망 수량", it.quantity || "-"],
     ["예상 예산", it.budget || "-"],
+    ["알림 메일", { sent: "발송됨", failed: "실패", skipped: "설정 누락으로 안 보냄" }[it.notify] ?? "기록 없음"],
   ];
 
   return (

@@ -18,7 +18,7 @@ async function db() {
   return env.DB;
 }
 
-const COLS = "id, created_at, name, company, phone, email, services, quantity, budget, message, status, memo, updated_at";
+const COLS = "id, created_at, name, company, phone, email, services, quantity, budget, message, status, memo, updated_at, notify";
 
 export const isStatus = (v: unknown): v is Status => (STATUSES as readonly string[]).includes(String(v));
 
@@ -93,6 +93,14 @@ export async function updateInquiry(id: number, patch: { status?: Status; memo?:
       .bind(patch.memo.slice(0, 5000), id)
       .run();
   }
+}
+
+/** 메일 알림이 실패했거나 건너뛴 문의 수 */
+export async function countNotifyFailed() {
+  const r = await (await db())
+    .prepare("SELECT COUNT(*) AS n FROM inquiries WHERE notify IN ('failed','skipped')")
+    .first<{ n: number }>();
+  return r?.n ?? 0;
 }
 
 export async function deleteInquiry(id: number) {

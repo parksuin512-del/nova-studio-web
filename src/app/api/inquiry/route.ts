@@ -18,10 +18,12 @@ async function verifyTurnstile(secret: string, token: string, ip: string) {
   return out.success === true;
 }
 
-async function notify(env: CloudflareEnv, id: number, d: InquiryInput) {
+type NotifyResult = "sent" | "failed" | "skipped";
+
+async function notify(env: CloudflareEnv, id: number, d: InquiryInput): Promise<NotifyResult> {
   if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) {
     console.warn(`알림 메일 건너뜀 #${id}: ${!env.RESEND_API_KEY ? "RESEND_API_KEY 없음" : "NOTIFY_EMAIL 없음"}`);
-    return;
+    return "skipped";
   }
   const lines = [
     `새 문의가 접수됐습니다. (#${id})`,
@@ -52,9 +54,10 @@ async function notify(env: CloudflareEnv, id: number, d: InquiryInput) {
     // Resend 오류 문구에 메일 주소가 섞일 수 있어 가린 뒤 기록
     const why = (await res.text()).replace(/[^\s@"()]+@[^\s@"()]+/g, "***").slice(0, 300);
     console.error(`알림 메일 실패 #${id} status=${res.status} ${why}`);
-    return;
+    return "failed";
   }
   console.log(`알림 메일 발송 완료 #${id}`);
+  return "sent";
 }
 
 export async function POST(req: Request) {
@@ -76,6 +79,7 @@ export async function POST(req: Request) {
   const ip = req.headers.get("cf-connecting-ip") ?? "";
 
   // 스팸 방지: 비밀키가 설정된 환경에서는 반드시 통과해야 함
+  if (!env.TURNSTILE_SECRET_KEY) console.warn("스팸 검사 건너뜀: TURNSTILE_SECRET_KEY 없음");
   if (env.TURNSTILE_SECRET_KEY) {
     const token = String(raw.turnstile ?? "");
     if (!token || !(await verifyTurnstile(env.TURNSTILE_SECRET_KEY, token, ip))) {
@@ -94,14 +98,14 @@ export async function POST(req: Request) {
     .first<{ id: number }>();
   if (dup) return json({ ok: true, duplicate: true });
 
-  // 같은 IP 에서 1시간에 5건 넘게 오면 제한
+  // 같은 IP 에서 1시간에 20건 넘게 오면 제한 (통신사 공용 IP 고려해 5→20, 노바 승인 2026-12-11)
   if (ipHash) {
     const cnt = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM inquiries WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')",
     )
       .bind(ipHash)
       .first<{ n: number }>();
-    if ((cnt?.n ?? 0) >= 5) {
+    if ((cnt?.n ?? 0) >= 20) {
       return json({ ok: false, message: "짧은 시간에 문의가 많이 접수됐습니다. 잠시 후 다시 시도해주세요." }, 429);
     }
   }
@@ -116,10 +120,17 @@ export async function POST(req: Request) {
   if (!row) return json({ ok: false, message: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해주세요." }, 500);
 
   // 응답 전에 메일까지 처리 (백그라운드 처리 시 중간에 끊기는 경우를 배제). 메일이 실패해도 접수는 성공
+  let result: NotifyResult = "failed";
   try {
-    await notify(env, row.id, data);
+    result = await notify(env, row.id, data);
   } catch (e) {
     console.error(`알림 메일 오류 #${row.id}: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  // 결과 기록은 실패해도 접수에 영향 없음
+  try {
+    await env.DB.prepare("UPDATE inquiries SET notify = ? WHERE id = ?").bind(result, row.id).run();
+  } catch {
+    console.error(`알림 결과 기록 실패 #${row.id}`);
   }
   return json({ ok: true });
 }

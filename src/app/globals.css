@@ -968,6 +968,16 @@ a:hover .frame .play {
 .f textarea[aria-invalid="true"] {
   border-color: #ff6b5e;
 }
+.captcha-help {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+.captcha-help a {
+  color: var(--color-blue-ink);
+  text-decoration: underline;
+}
 .f .err {
   font-size: 13px;
   color: #ff8a80;
@@ -1660,6 +1670,15 @@ a:hover .frame .play {
 }
 .st-3 {
   color: var(--color-muted);
+}
+.st-fail {
+  margin-left: 6px;
+  border-color: #ff8a80; /* 문의폼 오류 문구와 같은 색 */
+  color: #ff8a80;
+}
+.admin-warn {
+  border-color: #ff8a80;
+  color: #ff8a80;
 }
 .admin-pages {
   display: flex;

@@ -21,6 +21,8 @@ export type Inquiry = InquiryInput & {
   status: Status;
   memo: string;
   updated_at: string | null;
+  /** 알림 메일 결과: '' 기록 전, sent, failed, skipped */
+  notify: string;
 };
 
 export type FieldErrors = Partial<Record<"name" | "phone" | "email" | "message" | "agree" | "services", string>>;

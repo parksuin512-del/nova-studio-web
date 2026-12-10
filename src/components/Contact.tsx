@@ -30,6 +30,7 @@ export function Contact() {
 
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
+  const [captchaFail, setCaptchaFail] = useState(false);
   const [done, setDone] = useState(false);
   const needCaptcha = Boolean(site.turnstileSiteKey);
 
@@ -46,7 +47,7 @@ export function Contact() {
       return;
     }
     if (needCaptcha && !token) {
-      setStatus("스팸 방지 확인이 끝날 때까지 잠시만 기다려주세요.");
+      setStatus(captchaFail ? "스팸 방지 확인이 끝나지 않았습니다. 아래 안내를 확인해주세요." : "스팸 방지 확인이 끝날 때까지 잠시만 기다려주세요.");
       return;
     }
     setSending(true);
@@ -226,7 +227,34 @@ export function Contact() {
           </div>
           {needCaptcha && (
             <div className="f f--full">
-              <Turnstile siteKey={site.turnstileSiteKey} onToken={setToken} resetKey={resetKey} />
+              <Turnstile
+                siteKey={site.turnstileSiteKey}
+                onToken={(t) => {
+                  setToken(t);
+                  if (t) setCaptchaFail(false);
+                }}
+                onFail={() => setCaptchaFail(true)}
+                resetKey={resetKey}
+              />
+              {captchaFail && !token && (
+                <p className="captcha-help" role="status">
+                  스팸 방지 확인이 보이지 않거나 끝나지 않나요? 광고 차단 기능을 잠시 끄거나 새로고침해 주세요.
+                  {site.legal.email && (
+                    <>
+                      {" "}
+                      또는 <a href={`mailto:${site.legal.email}`}>{site.legal.email}</a>로 문의해 주세요.
+                    </>
+                  )}
+                  {site.kakaoUrl && (
+                    <>
+                      {" "}
+                      <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer">
+                        카카오톡으로 문의하기
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
             </div>
           )}
           {/* 봇 차단용 숨은 칸 (사람에게는 보이지 않음) */}
