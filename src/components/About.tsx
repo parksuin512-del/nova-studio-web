@@ -18,8 +18,8 @@ export function About() {
         <div className="row">
           <div className="portrait frame">
             <img
-              src="/images/bts-2.webp"
-              alt="야외 인터뷰 촬영 현장에서 카메라를 확인하는 노바스튜디오 대표"
+              src="/images/about-gimbal.webp"
+              alt="짐벌에 올린 미러리스 카메라와 무선 마이크 수신기"
               width={676}
               height={900}
               loading="lazy"
