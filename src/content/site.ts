@@ -137,11 +137,11 @@ export const serviceList = [
 ];
 
 export const steps = [
-  { no: "01", ko: "기획", en: "Planning", text: "채널과 고객을 보고, 무엇을 찍어야 반응이 오는지부터 정합니다.", image: "/images/p-plan.webp", alt: "휴대폰을 보며 이야기하는 숏츠 출연자" },
-  { no: "02", ko: "대본", en: "Script", text: "말하는 사람의 말투로 씁니다. 읽는 티가 나지 않게요.", image: "/images/p-script.webp", alt: "상담 요청 체크리스트가 담긴 숏츠 장면" },
-  { no: "03", ko: "촬영", en: "Production", text: "장비를 챙겨 현장으로 갑니다. 대표님은 카메라 앞에서 말씀만 하시면 됩니다.", image: "/images/bts-1.webp", alt: "야외 인터뷰 촬영 현장" },
-  { no: "04", ko: "편집", en: "Post", text: "첫 3초 구성, 자막, 색, 사운드까지 한 흐름으로 마감합니다.", image: "/images/p-edit.webp", alt: "엔진룸을 확인하는 중고차 숏츠 장면" },
-  { no: "05", ko: "운영", en: "Channel", text: "올린 뒤 반응을 보고 다음 편에 바로 반영합니다.", image: "/images/p-run.webp", alt: "원장님 인터뷰 숏츠 장면" },
+  { no: "01", ko: "기획", en: "Planning", text: "채널과 고객을 보고, 무엇을 찍어야 반응이 오는지부터 정합니다.", image: "/images/p2-plan.webp", alt: "카메라와 편집 모니터가 있는 작업 공간" },
+  { no: "02", ko: "대본", en: "Script", text: "말하는 사람의 말투로 씁니다. 읽는 티가 나지 않게요.", image: "/images/p2-script.webp", alt: "촬영 슬레이트와 시네마 카메라" },
+  { no: "03", ko: "촬영", en: "Production", text: "장비를 챙겨 현장으로 갑니다. 대표님은 카메라 앞에서 말씀만 하시면 됩니다.", image: "/images/p2-shoot.webp", alt: "조명 아래 세팅된 시네마 카메라" },
+  { no: "04", ko: "편집", en: "Post", text: "첫 3초 구성, 자막, 색, 사운드까지 한 흐름으로 마감합니다.", image: "/images/p2-edit.webp", alt: "컬러 보정 중인 편집 모니터" },
+  { no: "05", ko: "운영", en: "Channel", text: "올린 뒤 반응을 보고 다음 편에 바로 반영합니다.", image: "/images/p2-run.webp", alt: "필름과 카메라 렌즈" },
 ];
 
 // 성과 사례: 실제 자료(문제→기획 방향→제작 콘텐츠→변화→검증 수치)를 받으면 입력.

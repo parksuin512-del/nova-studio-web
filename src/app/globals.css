@@ -751,9 +751,18 @@ a:hover .frame .play {
   font-size: 16px;
   color: var(--color-ink-2);
 }
+.step {
+  display: flex;
+  flex-direction: column;
+}
+/* 설명 길이가 달라도 사진 위치를 맞춤 (노바 요청 2026-12-11) */
 .step .frame {
-  aspect-ratio: 4 / 5;
-  margin-top: 28px;
+  /* 칸마다 폭이 조금 달라도 사진 높이는 같게 */
+  height: clamp(220px, 19vw, 280px);
+  margin-top: auto;
+}
+.step p {
+  margin-bottom: 28px;
 }
 .step::before {
   content: "";
@@ -2115,6 +2124,7 @@ a:hover .frame .play {
     font-size: 20px;
   }
   .step .frame {
+    height: auto;
     aspect-ratio: 4 / 3;
   }
   .step::before {
