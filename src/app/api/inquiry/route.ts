@@ -19,7 +19,10 @@ async function verifyTurnstile(secret: string, token: string, ip: string) {
 }
 
 async function notify(env: CloudflareEnv, id: number, d: InquiryInput) {
-  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) return;
+  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) {
+    console.warn(`알림 메일 건너뜀 #${id}: ${!env.RESEND_API_KEY ? "RESEND_API_KEY 없음" : "NOTIFY_EMAIL 없음"}`);
+    return;
+  }
   const lines = [
     `새 문의가 접수됐습니다. (#${id})`,
     "",
@@ -45,11 +48,17 @@ async function notify(env: CloudflareEnv, id: number, d: InquiryInput) {
     }),
   });
   // 개인정보가 로그에 남지 않도록 번호와 상태 코드만 기록
-  if (!res.ok) console.error(`알림 메일 실패 #${id} status=${res.status}`);
+  if (!res.ok) {
+    // Resend 오류 문구에 메일 주소가 섞일 수 있어 가린 뒤 기록
+    const why = (await res.text()).replace(/[^\s@"()]+@[^\s@"()]+/g, "***").slice(0, 300);
+    console.error(`알림 메일 실패 #${id} status=${res.status} ${why}`);
+    return;
+  }
+  console.log(`알림 메일 발송 완료 #${id}`);
 }
 
 export async function POST(req: Request) {
-  const { env, ctx } = await getCloudflareContext({ async: true });
+  const { env } = await getCloudflareContext({ async: true });
 
   let raw: Record<string, unknown>;
   try {
@@ -106,6 +115,11 @@ export async function POST(req: Request) {
 
   if (!row) return json({ ok: false, message: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해주세요." }, 500);
 
-  ctx.waitUntil(notify(env, row.id, data).catch(() => console.error(`알림 메일 오류 #${row.id}`)));
+  // 응답 전에 메일까지 처리 (백그라운드 처리 시 중간에 끊기는 경우를 배제). 메일이 실패해도 접수는 성공
+  try {
+    await notify(env, row.id, data);
+  } catch (e) {
+    console.error(`알림 메일 오류 #${row.id}: ${e instanceof Error ? e.message : String(e)}`);
+  }
   return json({ ok: true });
 }
