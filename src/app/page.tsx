@@ -2,10 +2,12 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Work } from "@/components/Work";
 import { About } from "@/components/About";
+import { Services } from "@/components/Services";
 import { Process } from "@/components/Process";
 import { Results } from "@/components/Results";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { MobileCta } from "@/components/MobileCta";
 
 export default function Home() {
   return (
@@ -18,11 +20,13 @@ export default function Home() {
         <Hero />
         <Work />
         <About />
+        <Services />
         <Process />
         <Results />
         <Contact />
       </main>
       <Footer />
+      <MobileCta />
     </>
   );
 }

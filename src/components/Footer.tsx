@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { Logo } from "./Logo";
 import { nav, site } from "@/content/site";
 
 export function Footer() {
+  const social = site.social.filter((s) => s.href);
+  const legal = [site.legal.owner, site.legal.bizNo, site.legal.email].filter(Boolean);
   return (
     <footer className="footer" id="footer">
       <div className="wrap">
@@ -19,31 +22,33 @@ export function Footer() {
                   {n.label}
                 </a>
               ))}
+              <a href="/work">All Work</a>
             </div>
-            <div>
-              <b>SOCIAL</b>
-              {site.social.map((s) => (
-                <a key={s.label} href={s.href}>
-                  {s.label}
-                </a>
-              ))}
-            </div>
+            {social.length > 0 && (
+              <div>
+                <b>SOCIAL</b>
+                {social.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </nav>
         </div>
-        <a href="#top" className="giant" aria-label="맨 위로">
+        <Link href="/#top" className="giant" aria-label="맨 위로">
           <Logo alt="NOVA STUDIO" />
-        </a>
+        </Link>
         <div className="legal">
           <p>
             <span>{site.name}</span>
-            <span>{site.legal.owner}</span>
-            <span>{site.legal.bizNo}</span>
-            <span>{site.legal.email}</span>
+            {legal.map((l) => (
+              <span key={l}>{l}</span>
+            ))}
           </p>
           <p>
-            {/* TODO: /privacy 페이지 */}
             <span>
-              <a href="#footer">개인정보처리방침</a>
+              <a href="/privacy">개인정보처리방침</a>
             </span>
             <span>© 2026 NOVA STUDIO</span>
           </p>

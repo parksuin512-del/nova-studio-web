@@ -1,21 +1,22 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { fit, services, site } from "@/content/site";
+import { budgets, caseStudies, clients, fit, quantities, services, site } from "@/content/site";
 
-type Errors = Partial<Record<"name" | "phone" | "email" | "services" | "message" | "agree", string>>;
+type Field = "name" | "phone" | "email" | "message" | "agree";
+type Errors = Partial<Record<Field, string>>;
 
+// 브라우저 검증 (서버 검증은 B 단계에서 같은 규칙으로 한 번 더 합니다)
 function validate(fd: FormData): Errors {
   const e: Errors = {};
   const name = String(fd.get("name") ?? "").trim();
   const phone = String(fd.get("phone") ?? "").replace(/[^0-9]/g, "");
   const email = String(fd.get("email") ?? "").trim();
   const message = String(fd.get("message") ?? "").trim();
-  if (!name) e.name = "이름을 적어주세요.";
+  if (!name) e.name = "이름 또는 담당자명을 적어주세요.";
   if (phone.length < 9 || phone.length > 11) e.phone = "연락 가능한 번호를 적어주세요.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "이메일 주소를 확인해주세요.";
-  if (fd.getAll("services").length === 0) e.services = "필요한 작업을 하나 이상 골라주세요.";
-  if (message.length < 10) e.message = "어떤 영상이 필요한지 10자 이상 적어주세요.";
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "이메일 주소를 확인해주세요.";
+  if (message.length > 2000) e.message = "2,000자 이내로 적어주세요.";
   if (!fd.get("agree")) e.agree = "개인정보 수집·이용에 동의해주세요.";
   return e;
 }
@@ -23,26 +24,28 @@ function validate(fd: FormData): Errors {
 export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const no = caseStudies.length || clients.length ? "/06" : "/05";
 
   function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
+    if (sending) return; // 중복 제출 방지
     const form = ev.currentTarget;
     const e = validate(new FormData(form));
     setErrors(e);
     if (Object.keys(e).length) {
       setStatus(null);
-      const first = form.querySelector<HTMLElement>("[aria-invalid='true']");
-      first?.focus();
+      form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
       return;
     }
-    // TODO(개발 3단계): Supabase 저장 + Turnstile 검증 + Resend 알림 연결
-    setStatus(
-      `문의 접수 기능은 아직 연결 전입니다. 급하시면 ${site.legal.email} 또는 카카오톡으로 연락 주세요.`,
-    );
+    setSending(true);
+    // TODO(B 단계): /api/inquiry 로 전송 → D1 저장 + Turnstile 서버 검증 + 알림 메일
+    setStatus("지금은 미리보기 버전이라 문의가 실제로 접수되지 않습니다. 접수 기능은 다음 단계에서 연결됩니다.");
+    setSending(false);
   }
 
-  const inv = (k: keyof Errors) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
-  const err = (k: keyof Errors) =>
+  const inv = (k: Field) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
+  const err = (k: Field) =>
     errors[k] ? (
       <span className="err" id={`${k}-err`}>
         {errors[k]}
@@ -54,38 +57,40 @@ export function Contact() {
       <div className="wrap contact-grid">
         <div>
           <p className="idx">
-            <b>/05</b>Contact
+            <b>{no}</b>Contact
           </p>
           <h2 className="h2" id="contact-title">
-            어떤 영상이
+            좋은 콘텐츠의 시작,
             <br />
-            필요하신가요?
+            함께 이야기해 볼까요?
           </h2>
           <p className="note">
-            모든 문의에 답하지만, 모든 프로젝트를 맡지는 않습니다. 결이 맞는 브랜드와 오래 일하고 싶어서요. 영업일
-            기준 1~2일 안에 연락드립니다.
+            어떤 영상을 만들어야 할지 아직 정하지 못하셨더라도 괜찮습니다. 브랜드에 맞는 콘텐츠 방향부터 함께
+            고민하겠습니다.
           </p>
           <ul className="fit">
             {fit.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <a href={site.kakaoUrl} className="kakao">
-            카카오톡으로 먼저 물어보기 <span aria-hidden="true">→</span>
-          </a>
+          {site.kakaoUrl && (
+            <a href={site.kakaoUrl} className="kakao" target="_blank" rel="noopener noreferrer">
+              카카오톡으로 먼저 물어보기 <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
 
         <form className="form" aria-label="프로젝트 문의" noValidate onSubmit={onSubmit}>
           <div className="f">
             <label htmlFor="f-name">
-              이름 <i className="req">*</i>
+              이름 / 담당자명 <i className="req">*</i>
             </label>
-            <input id="f-name" name="name" placeholder="홍길동" autoComplete="name" {...inv("name")} />
+            <input id="f-name" name="name" placeholder="홍길동" autoComplete="name" maxLength={50} {...inv("name")} />
             {err("name")}
           </div>
           <div className="f">
             <label htmlFor="f-company">회사 / 채널명</label>
-            <input id="f-company" name="company" placeholder="노바모터스" autoComplete="organization" />
+            <input id="f-company" name="company" placeholder="회사명 또는 채널명" autoComplete="organization" maxLength={80} />
           </div>
           <div className="f">
             <label htmlFor="f-phone">
@@ -94,16 +99,17 @@ export function Contact() {
             <input
               id="f-phone"
               name="phone"
-              placeholder="010-0000-0000"
+              placeholder="휴대폰 번호"
               inputMode="tel"
               autoComplete="tel"
+              maxLength={20}
               {...inv("phone")}
             />
             {err("phone")}
           </div>
           <div className="f">
             <label htmlFor="f-email">
-              이메일 <i className="req">*</i>
+              이메일 <span className="opt">(선택)</span>
             </label>
             <input
               id="f-email"
@@ -111,32 +117,53 @@ export function Contact() {
               type="email"
               placeholder="name@company.com"
               autoComplete="email"
+              maxLength={120}
               {...inv("email")}
             />
             {err("email")}
           </div>
-          <fieldset className="f f--full" {...(errors.services ? { "aria-describedby": "services-err" } : {})}>
+          <fieldset className="f f--full">
             <legend>
-              필요한 작업 <i className="req">*</i>
+              필요한 서비스 <span className="opt">(여러 개 선택 가능)</span>
             </legend>
             <div className="chips">
-              {services.map((s, i) => (
+              {services.map((s) => (
                 <label key={s}>
-                  <input type="checkbox" name="services" value={s} defaultChecked={i === 0} />
+                  <input type="checkbox" name="services" value={s} />
                   <span>{s}</span>
                 </label>
               ))}
             </div>
-            {err("services")}
           </fieldset>
-          <div className="f f--full">
-            <label htmlFor="f-message">
-              프로젝트 내용 <i className="req">*</i>
+          <div className="f">
+            <label htmlFor="f-qty">
+              희망 제작 수량 <span className="opt">(선택)</span>
             </label>
+            <select id="f-qty" name="quantity" defaultValue="">
+              <option value="">선택해주세요</option>
+              {quantities.map((q) => (
+                <option key={q}>{q}</option>
+              ))}
+            </select>
+          </div>
+          <div className="f">
+            <label htmlFor="f-budget">
+              예상 예산 <span className="opt">(선택)</span>
+            </label>
+            <select id="f-budget" name="budget" defaultValue="">
+              <option value="">선택해주세요</option>
+              {budgets.map((b) => (
+                <option key={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+          <div className="f f--full">
+            <label htmlFor="f-message">프로젝트 상세 내용</label>
             <textarea
               id="f-message"
               name="message"
-              placeholder="어떤 영상을, 언제까지, 어디에 올리실 계획인지 편하게 적어주세요."
+              placeholder="어떤 영상을, 언제까지, 어디에 올리실 계획인지 편하게 적어주세요. 정해진 게 없어도 괜찮습니다."
+              maxLength={2000}
               {...inv("message")}
             />
             {err("message")}
@@ -145,8 +172,10 @@ export function Contact() {
             <label className="agree">
               <input type="checkbox" name="agree" {...inv("agree")} />
               <span>
-                개인정보 수집·이용에 동의합니다. (이름, 연락처, 이메일 / 상담 목적 / 상담 종료 후 1년 보관){" "}
-                <a href="#footer">전문 보기</a>
+                <i className="req">*</i> 개인정보 수집·이용에 동의합니다. (이름, 연락처, 이메일 등 / 상담 목적){" "}
+                <a href="/privacy" target="_blank">
+                  전문 보기
+                </a>
               </span>
             </label>
             {err("agree")}
@@ -157,9 +186,9 @@ export function Contact() {
             </p>
           )}
           <div className="submit">
-            <small>스팸 방지를 위해 Cloudflare Turnstile을 사용합니다.</small>
-            <button className="btn btn--blue btn--l" type="submit">
-              문의 보내기 <span className="arr">→</span>
+            <small>영업일 기준 1~2일 안에 연락드립니다.</small>
+            <button className="btn btn--blue btn--l" type="submit" disabled={sending}>
+              {sending ? "보내는 중…" : "문의 보내기"} <span className="arr">→</span>
             </button>
           </div>
         </form>

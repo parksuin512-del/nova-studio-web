@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { nav } from "@/content/site";
@@ -27,9 +28,9 @@ export function Nav() {
   return (
     <header className={`nav${solid ? " is-solid" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
-        <a href="#top" className="logo" aria-label="노바스튜디오 처음으로" onClick={close}>
+        <Link href="/#top" className="logo" aria-label="노바스튜디오 처음으로" onClick={close}>
           <Logo alt="NOVA" />
-        </a>
+        </Link>
         <nav aria-label="주 메뉴" className="desktop">
           <ul>
             {nav.map((n) => (
@@ -39,9 +40,9 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <a href="#contact" className="btn btn--blue btn--s">
+        <Link href="/#contact" className="btn btn--blue btn--s">
           프로젝트 문의
-        </a>
+        </Link>
         <button
           type="button"
           className="menu-btn"
@@ -65,9 +66,9 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <a href="#contact" className="btn btn--blue" onClick={close} tabIndex={open ? 0 : -1}>
+        <Link href="/#contact" className="btn btn--blue" onClick={close} tabIndex={open ? 0 : -1}>
           프로젝트 문의 <span className="arr">→</span>
-        </a>
+        </Link>
       </div>
     </header>
   );

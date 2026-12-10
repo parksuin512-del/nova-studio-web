@@ -1,55 +1,17 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
-import { useCallback, useEffect, useRef, useState } from "react";
-import { works, type Work as WorkItem } from "@/content/site";
-
-function WorkCard({ w }: { w: WorkItem }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  const play = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.muted = true;
-    v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-  };
-  const stop = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.pause();
-    setPlaying(false);
-  };
-
-  return (
-    <li className="slide">
-      <div
-        className={`glow-card${playing ? " is-playing" : ""}`}
-        onPointerEnter={(e) => e.pointerType === "mouse" && play()}
-        onPointerLeave={(e) => e.pointerType === "mouse" && stop()}
-      >
-        <button
-          type="button"
-          className="frame"
-          aria-label={`${w.title} 영상 ${playing ? "멈춤" : "재생"}`}
-          onClick={() => (playing ? stop() : play())}
-        >
-          <img src={w.image} alt="" width={506} height={900} loading="lazy" />
-          <video ref={ref} src={w.video} poster={w.image} muted loop playsInline preload="none" aria-hidden="true" />
-          <span className="tc">{w.duration}</span>
-          <span className="play" aria-hidden="true" />
-        </button>
-        <div className="meta">
-          <h3>{w.title}</h3>
-          <span>{w.sub}</span>
-        </div>
-      </div>
-    </li>
-  );
-}
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { works } from "@/content/site";
+import { WorkCard } from "./work/WorkCard";
+import { WorkModal } from "./work/WorkModal";
+import { Filter, type FilterValue } from "./work/Filter";
 
 export function Work() {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [filter, setFilter] = useState<FilterValue>("전체");
+  const [open, setOpen] = useState<number | null>(null);
+
+  const list = useMemo(() => (filter === "전체" ? works : works.filter((w) => w.type === filter)), [filter]);
 
   const update = useCallback(() => {
     const t = track.current;
@@ -62,6 +24,11 @@ export function Work() {
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, [update]);
+
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0 });
+    update();
+  }, [list, update]);
 
   const move = (dir: 1 | -1) => {
     const t = track.current;
@@ -86,8 +53,7 @@ export function Work() {
             </h2>
           </div>
           <div className="work-ctrl">
-            {/* TODO: /work 목록 페이지가 생기면 링크 교체 */}
-            <a href="#work" className="more">
+            <a href="/work" className="more">
               전체 작업 보기 <span aria-hidden="true">→</span>
             </a>
             <div className="arrows">
@@ -100,12 +66,16 @@ export function Work() {
             </div>
           </div>
         </div>
+        <Filter items={works} value={filter} onChange={setFilter} />
       </div>
-      <ul className="slider" ref={track} onScroll={update} aria-label="숏츠 작업물">
-        {works.map((w) => (
-          <WorkCard key={w.title} w={w} />
+      <ul className="slider" ref={track} onScroll={update} aria-label="작업물">
+        {list.map((w, i) => (
+          <li className="slide" key={w.video}>
+            <WorkCard w={w} onOpen={() => setOpen(i)} />
+          </li>
         ))}
       </ul>
+      <WorkModal items={list} index={open} onChange={setOpen} />
     </section>
   );
 }

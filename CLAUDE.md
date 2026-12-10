@@ -19,7 +19,7 @@
 ## 스택
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS v4
 - 배포: Cloudflare Workers (OpenNext). 개발·테스트 중 무료 플랜, 오픈 직전 $5 유료 전환 (노바 결정 2026-12-10)
-- 예정: Supabase(문의·포트폴리오 DB), Cloudflare Turnstile(스팸), Resend(알림 메일) — 각 가입은 승인 후
+- 예정(B 단계): Cloudflare D1(문의 DB) + Cloudflare Access(관리자 로그인) + Turnstile(스팸) + Resend(알림 메일). Supabase 대신 D1·Access로 결정 (노바 2026-12-10). 각 가입·설정은 승인 후
 - `cacheComponents`는 Workers에서 요청이 멈춰서 꺼 둠. 다시 켜지 말 것.
 
 ## 디자인 규칙 (요약, 상세는 디자인 시스템 문서)
@@ -34,7 +34,9 @@
 
 ## 구조
 - `src/content/site.ts` — 메인 페이지 문구·작업물·수치 (관리자 기능 전까지 여기서 수정)
-- `src/components/` — 섹션별 컴포넌트 (Nav, Hero, Work, About, Process, Results, Contact, Footer, Logo)
+- `src/components/` — 섹션별 컴포넌트 (Nav, Hero, Work, About, Services, Process, Results, Contact, Footer, MobileCta, Logo), `work/` 작업물 카드·모달·필터
+- 페이지: `/` 메인, `/work` 전체 작업물, `/privacy` 개인정보처리방침(초안)
+- 더미 금지: 실제 자료가 없는 값은 `site.ts`에서 비워 두면 화면에서 숨겨짐
 - `public/images/` — WebP 이미지 (긴 변 900px, 히어로 1440px)
 
 ## 명령어

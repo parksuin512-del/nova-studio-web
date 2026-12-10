@@ -1,53 +1,101 @@
-// 메인 페이지 콘텐츠. 관리자 기능(Supabase)이 붙기 전까지는 이 파일에서 수정합니다.
-// TODO 표시는 노바에게 실제 자료를 받아 교체해야 하는 값입니다.
+// 메인 페이지 콘텐츠. 관리자 기능(3차 예정) 전까지는 이 파일에서 수정합니다.
+// 원칙: 실제 자료가 없으면 비워 두고, 비어 있는 항목은 화면에 나오지 않습니다. 지어낸 값을 넣지 않습니다.
 
 export const site = {
   name: "노바스튜디오",
   nameEn: "NOVA STUDIO",
   tagline: "Creative Media Production",
+  title: "노바스튜디오 | 숏폼 기획·촬영·편집 콘텐츠 제작",
   description:
-    "숏폼 기획, 대본, 현장 촬영, 편집, SNS 채널 운영까지 한 팀이 맡는 콘텐츠 제작 스튜디오, 노바스튜디오.",
-  // TODO: 도메인 구매 후 교체
-  url: "https://nova-studio-web.workers.dev",
-  // TODO: 실제 카카오톡 채널 링크
-  kakaoUrl: "#contact",
+    "숏폼 기획, 대본, 현장 촬영, 편집, SNS 채널 운영까지 함께하는 콘텐츠 제작 스튜디오, 노바스튜디오.",
+  // 도메인 구매 전에는 미리보기 주소. canonical 은 도메인 확정 후에만 넣습니다.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nova-studio-web.so0oin.workers.dev",
+  // 실제 카카오톡 채널 주소를 받으면 입력 (빈 값이면 버튼 숨김)
+  kakaoUrl: "",
+  // 실제 계정 주소를 받으면 입력 (빈 값이면 숨김)
   social: [
-    { label: "Instagram", href: "#footer" }, // TODO
-    { label: "YouTube", href: "#footer" }, // TODO
-    { label: "Blog", href: "#footer" }, // TODO
+    { label: "Instagram", href: "" },
+    { label: "YouTube", href: "" },
   ],
-  // TODO: 사업자 정보
+  // 사업자 정보: 노바에게 받은 실제 값만 입력 (빈 값이면 푸터에서 숨김)
   legal: {
-    owner: "대표 OOO",
-    bizNo: "사업자등록번호 000-00-00000",
-    email: "hello@novastudio.example",
+    owner: "",
+    bizNo: "",
+    email: "",
   },
 };
 
+// 다른 페이지(/work, /privacy)에서도 동작하도록 "/#..." 형태
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Service", href: "/#service" },
+  { label: "Process", href: "/#process" },
+  { label: "Contact", href: "/#contact" },
 ];
+
+export const workTypes = ["숏폼", "롱폼", "광고"] as const;
+export type WorkType = (typeof workTypes)[number];
 
 export type Work = {
   title: string;
-  sub: string;
+  sub: string; // 주제
+  type: WorkType;
   image: string;
   video: string;
   duration: string;
-  href: string;
+  ratio: "9:16" | "16:9";
+  client?: string; // 고객사·채널명 (공개 허락 받은 경우만)
+  roles?: string[]; // 담당 범위: 기획, 대본, 촬영, 편집, 운영
+  views?: string; // 확인된 조회수만 (캡처로 검증된 값)
 };
 
 // 영상 속 인물의 포트폴리오 게시 동의를 받은 작업만 공개합니다.
+// TODO(노바 자료): client, roles, views 는 받는 대로 입력
 export const works: Work[] = [
-  { title: "중고차 매물 리뷰 숏츠", sub: "테슬라 모델3", image: "/images/w-tesla.webp", video: "/videos/w-tesla.mp4", duration: "01:02", href: "#work" },
-  { title: "세무사 인터뷰 숏츠", sub: "AI 부정행위 이슈", image: "/images/w-tax-ai.webp", video: "/videos/w-tax-ai.mp4", duration: "00:35", href: "#work" },
-  { title: "세무 기장 메타 광고", sub: "광고 소재", image: "/images/w-tax-ad.webp", video: "/videos/w-tax-ad.mp4", duration: "00:43", href: "#work" },
-  { title: "직장인 정보 숏츠", sub: "퇴사 서류 TOP3", image: "/images/w-resign.webp", video: "/videos/w-resign.mp4", duration: "00:30", href: "#work" },
-  { title: "병원 대상 정보 숏츠", sub: "원장님 인터뷰", image: "/images/w-clinic.webp", video: "/videos/w-clinic.mp4", duration: "00:34", href: "#work" },
-  { title: "중고차 광고 숏츠", sub: "아반떼 AD", image: "/images/w-avante.webp", video: "/videos/w-avante.mp4", duration: "01:24", href: "#work" },
+  { title: "중고차 매물 리뷰 숏츠", sub: "테슬라 모델3", type: "숏폼", image: "/images/w-tesla.webp", video: "/videos/w-tesla.mp4", duration: "01:02", ratio: "9:16" },
+  { title: "세무사 인터뷰 숏츠", sub: "AI 부정행위 이슈", type: "숏폼", image: "/images/w-tax-ai.webp", video: "/videos/w-tax-ai.mp4", duration: "00:35", ratio: "9:16" },
+  { title: "세무 기장 메타 광고", sub: "SNS 광고 소재", type: "광고", image: "/images/w-tax-ad.webp", video: "/videos/w-tax-ad.mp4", duration: "00:43", ratio: "9:16" },
+  { title: "직장인 정보 숏츠", sub: "퇴사 서류 TOP3", type: "숏폼", image: "/images/w-resign.webp", video: "/videos/w-resign.mp4", duration: "00:30", ratio: "9:16" },
+  { title: "병원 대상 정보 숏츠", sub: "원장님 인터뷰", type: "숏폼", image: "/images/w-clinic.webp", video: "/videos/w-clinic.mp4", duration: "00:34", ratio: "9:16" },
+  { title: "중고차 광고 숏츠", sub: "아반떼 AD", type: "광고", image: "/images/w-avante.webp", video: "/videos/w-avante.mp4", duration: "01:24", ratio: "9:16" },
+];
+
+export const strengths = [
+  { ko: "업종·타깃 맞춤 기획", text: "누가 보는 영상인지부터 정합니다. 업종과 고객이 실제로 궁금해하는 주제로 기획합니다." },
+  { ko: "전문 지식을 담은 대본", text: "세무, 의료, 자동차처럼 설명이 필요한 분야도 정확하게, 말하듯 쉽게 씁니다." },
+  { ko: "전문 장비 방문 촬영", text: "카메라, 조명, 마이크를 챙겨 현장으로 찾아갑니다. 대표님은 말씀만 하시면 됩니다." },
+  { ko: "브랜드 맞춤 편집 디자인", text: "자막, 색, 그래픽을 브랜드에 맞춰 통일합니다. 어느 영상을 봐도 같은 채널로 보이게요." },
+  { ko: "업로드·운영 지원", text: "제목, 설명, 썸네일, 업로드 일정까지 챙깁니다. 만들고 끝나지 않습니다." },
+  { ko: "반응 분석 후 후속 기획", text: "올린 뒤 조회 흐름과 댓글을 보고, 다음 영상 기획에 바로 반영합니다." },
+];
+
+export const serviceList = [
+  {
+    en: "Short-form Content",
+    ko: "숏폼 콘텐츠 제작",
+    text: "인스타그램 릴스, 유튜브 쇼츠 등 짧은 영상에 최적화된 콘텐츠를 제작합니다.",
+    link: { label: "숏폼 작업 보기", href: "/work?type=숏폼" },
+  },
+  {
+    en: "YouTube Content",
+    ko: "유튜브 롱폼 제작",
+    text: "브랜드의 전문성과 신뢰도를 전달하는 유튜브 콘텐츠를 제작합니다.",
+    // 롱폼 작업물이 등록되면 /work?type=롱폼 으로 교체
+    link: { label: "롱폼 제작 문의", href: "/#contact" },
+  },
+  {
+    en: "Commercial Video",
+    ko: "광고 영상 제작",
+    text: "메타 광고 및 SNS 광고에 활용할 수 있는 목적 중심의 영상 소재를 제작합니다.",
+    link: { label: "광고 작업 보기", href: "/work?type=광고" },
+  },
+  {
+    en: "Channel Management",
+    ko: "SNS 채널 운영",
+    text: "콘텐츠 기획부터 업로드, 반응 분석까지 지속적인 채널 운영을 지원합니다.",
+    link: { label: "채널 운영 문의", href: "/#contact" },
+  },
 ];
 
 export const steps = [
@@ -58,26 +106,27 @@ export const steps = [
   { no: "05", ko: "운영", en: "Channel", text: "올린 뒤 반응을 보고 다음 편에 바로 반영합니다.", image: "/images/p-run.webp", alt: "원장님 인터뷰 숏츠 장면" },
 ];
 
-export const caseStudy = {
-  client: "중고차 매입·판매 채널",
-  scope: "숏폼 · 광고 소재 제작",
-  before: "영상은 꾸준히 올렸지만 조회수와 문의가 늘지 않았습니다.",
-  after:
-    "타깃 고객이 실제로 검색하는 주제로 기획을 다시 잡고, 쇼츠로 유입해 롱폼으로 신뢰를 쌓는 구조로 바꿨습니다.",
-  // TODO: 실제 수치로 교체 (없으면 결과 문장으로 대체)
-  numbers: [
-    { value: "00만", label: "대표 영상 조회수" },
-    { value: "+0.0만", label: "구독자 증가" },
-    { value: "0배", label: "월 문의 수" },
-  ],
-  image: "/images/w-avante.webp",
-  duration: "01:24",
+// 성과 사례: 실제 자료(문제→기획 방향→제작 콘텐츠→변화→검증 수치)를 받으면 입력.
+// 비어 있으면 Results 섹션 전체가 숨겨집니다.
+export type CaseStudy = {
+  client: string;
+  scope: string;
+  problem: string;
+  direction: string;
+  content: string;
+  change: string;
+  numbers: { value: string; label: string }[]; // 캡처로 확인된 수치만
+  image: string;
+  video?: string;
 };
+export const caseStudies: CaseStudy[] = [];
 
-// TODO: 고객사 로고 (단색 SVG)
-export const clients = ["CLIENT", "CLIENT", "CLIENT", "CLIENT", "CLIENT", "CLIENT"];
+// 고객사 로고: 노출 허락 받은 단색 로고만. 비어 있으면 영역 숨김.
+export const clients: { name: string; logo: string }[] = [];
 
-export const services = ["숏폼 제작", "유튜브 롱폼", "광고 영상", "SNS 채널 운영", "아직 잘 모르겠어요"];
+export const services = ["숏폼 콘텐츠 제작", "유튜브 롱폼 제작", "광고 영상 제작", "SNS 채널 운영", "아직 잘 모르겠어요"];
+export const quantities = ["1~2편", "3~5편", "6~10편", "월 정기 제작", "아직 미정"];
+export const budgets = ["100만 원 미만", "100~300만 원", "300~500만 원", "500만 원 이상", "상담 후 결정"];
 
 export const fit = [
   "영상을 올리고는 있지만 반응이 없는 브랜드",
