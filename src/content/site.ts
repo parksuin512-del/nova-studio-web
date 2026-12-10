@@ -81,7 +81,7 @@ export const works: Work[] = [
   { title: "중고차 매물 리뷰 숏츠", sub: "테슬라 모델3", type: "숏폼", category: "중고차", image: "/images/w-tesla.webp", video: "/videos/w-tesla.mp4", duration: "01:02", ratio: "9:16" },
   { title: "중고차 검차 숏츠", sub: "말리부", type: "숏폼", category: "중고차", image: "/images/w-car-malibu-check.webp", video: "/videos/w-car-malibu-check.mp4", duration: "01:28", ratio: "9:16" },
   { title: "중고차 정보 숏츠", sub: "니로 · 대출 사기 주의", type: "숏폼", category: "중고차", image: "/images/w-car-niro-scam.webp", video: "/videos/w-car-niro-scam.mp4", duration: "01:17", ratio: "9:16" },
-  { title: "중고차 거래 숏츠", sub: "제네시스 G90 (RG3)", type: "숏폼", category: "중고차", image: "/images/w-car-rg3.webp", video: "/videos/w-car-rg3.mp4", duration: "01:17", ratio: "9:16" },
+  { title: "중고차 거래 숏츠", sub: "제네시스 G80 (RG3)", type: "숏폼", category: "중고차", image: "/images/w-car-rg3.webp", video: "/videos/w-car-rg3.mp4", duration: "01:17", ratio: "9:16" },
   { title: "중고차 거래 숏츠", sub: "벤츠 G바겐", type: "숏폼", category: "중고차", image: "/images/w-car-gclass.webp", video: "/videos/w-car-gclass.mp4", duration: "01:13", ratio: "9:16" },
   { title: "중고차 거래 숏츠", sub: "제네시스 G80", type: "숏폼", category: "중고차", image: "/images/w-car-g80.webp", video: "/videos/w-car-g80.mp4", duration: "01:13", ratio: "9:16" },
   { title: "중고차 거래 숏츠", sub: "투싼 NX4", type: "숏폼", category: "중고차", image: "/images/w-car-tucson-nx4.webp", video: "/videos/w-car-tucson-nx4.mp4", duration: "01:07", ratio: "9:16" },
