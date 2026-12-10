@@ -1169,6 +1169,25 @@ a:hover .frame .play {
 .filter button[aria-pressed="true"] small {
   color: rgb(255 255 255 / 0.75);
 }
+/* 2단(업종) 필터: 한 단계 아래라는 걸 보이도록 작고 테두리만 강조 */
+.filter--sub {
+  margin: -20px 0 36px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-blue);
+}
+.filter--sub button {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.filter--sub button[aria-pressed="true"] {
+  background: transparent;
+  border-color: var(--color-blue-ink);
+  color: var(--color-blue-ink);
+}
+.filter--sub button[aria-pressed="true"] small {
+  color: var(--color-blue-ink);
+}
 .frame .tag {
   position: absolute;
   left: 14px;
