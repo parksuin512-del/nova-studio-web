@@ -13,7 +13,7 @@ export const site = {
   // Cloudflare Turnstile 사이트 키 (공개값). 비어 있으면 위젯을 띄우지 않음
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGpTHnCkV1Eb3ylf",
   // 실제 카카오톡 채널 주소를 받으면 입력 (빈 값이면 버튼 숨김)
-  kakaoUrl: "",
+  kakaoUrl: "https://pf.kakao.com/_UlxinX/chat",
   // 실제 계정 주소를 받으면 입력 (빈 값이면 숨김)
   social: [
     { label: "Instagram", href: "" },
