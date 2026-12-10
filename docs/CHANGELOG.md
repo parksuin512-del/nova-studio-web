@@ -58,3 +58,5 @@
 ## 2026-12-10 B단계 실서버 반영
 - Access 팀 도메인·AUD 연결 후 main 반영. 실서버 확인: 문의 저장 ✓, /admin 원타임 PIN 로그인·목록 ✓
 - 알림 메일이 Resend에 도달하지 않는 문제 → 원인 파악용 로그 추가(건너뜀/실패 사유/성공), 메일 발송을 응답 전에 처리하도록 변경(실패해도 접수는 성공)
+- 원인: TURNSTILE_SECRET_KEY·RESEND_API_KEY가 Build 변수에 들어가 실사이트에 전달되지 않았음 → Runtime variables and secrets(Production)에 Secret으로 재등록(노바). Resend 키는 노출돼 재발급
+- 실서버 최종 확인(12/10 23:59): Turnstile 통과 ✓, 알림 메일 수신(네이버 받은메일함) ✓, 1시간 5건 제한 작동 ✓. B단계 완료
