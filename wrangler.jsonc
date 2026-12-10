@@ -22,7 +22,7 @@
   "vars": {
     "NOTIFY_EMAIL": "so0oin@naver.com",
     "ADMIN_EMAILS": "so0oin@naver.com",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "empty-frog-e832.cloudflareaccess.com",
+    "ACCESS_AUD": "e679cae383be9596cb208f6a09f5756959ff4eb68d77d13cffb17c0470612722"
   }
 }
