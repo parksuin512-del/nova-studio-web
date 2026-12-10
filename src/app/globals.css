@@ -2015,6 +2015,18 @@ a:hover .frame .play {
     visibility: hidden;
     transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
   }
+  /* 메뉴 열림: blur(backdrop-filter)가 있으면 fixed 메뉴가 헤더 안에 갇혀 투명하게 겹침 → 열릴 땐 blur 끄고 불투명 */
+  .nav.is-open {
+    background: var(--color-bg);
+    backdrop-filter: none;
+  }
+  .mobile-menu {
+    height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+  body.menu-open .m-cta {
+    visibility: hidden;
+  }
   .nav.is-open .mobile-menu {
     opacity: 1;
     transform: none;

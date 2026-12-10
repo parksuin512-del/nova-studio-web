@@ -17,7 +17,10 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
+    // 메뉴가 열린 동안 뒤 화면 스크롤 막기 (iOS 대응으로 html 에도 적용) + 하단 고정 버튼 숨김용 클래스
     document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("menu-open", open);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
