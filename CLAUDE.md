@@ -35,11 +35,14 @@
 ## 구조
 - `src/content/site.ts` — 메인 페이지 문구·작업물·수치 (관리자 기능 전까지 여기서 수정)
 - `src/components/` — 섹션별 컴포넌트 (Nav, Hero, Work, About, Services, Process, Results, Contact, Footer, MobileCta, Logo), `work/` 작업물 카드·모달·필터
-- 페이지: `/` 메인, `/work` 전체 작업물, `/privacy` 개인정보처리방침(초안)
+- 페이지: `/` 메인, `/work` 전체 작업물, `/privacy` 개인정보처리방침(초안), `/admin` 문의 관리(Access 보호)
+- 문의: `src/app/api/inquiry/route.ts`, 규칙 `src/lib/inquiry.ts`, 관리자 DB `src/lib/admin-db.ts`, 관리자 인증 `src/lib/access.ts`, DB 스키마 `migrations/`
+- 비밀값(TURNSTILE_SECRET_KEY, RESEND_API_KEY)은 git 에 넣지 않고 Cloudflare Secret 으로만. 로컬은 `.dev.vars` (예시 `.dev.vars.example`)
 - 더미 금지: 실제 자료가 없는 값은 `site.ts`에서 비워 두면 화면에서 숨겨짐
 - `public/images/` — WebP 이미지 (긴 변 900px, 히어로 1440px)
 
 ## 명령어
 - `npm run dev` 로컬 개발 / `npm run build` Next 빌드
 - `npm run preview` Cloudflare 런타임으로 로컬 미리보기
+- `npx wrangler d1 migrations apply nova-inquiries --local` 로컬 DB 준비 (원격 적용은 노바 승인 후 `--remote`)
 - `npm run deploy` 배포 — **노바 승인 없이 실행 금지**

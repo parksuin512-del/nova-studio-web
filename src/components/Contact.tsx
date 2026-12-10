@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Turnstile } from "./Turnstile";
 import { budgets, caseStudies, clients, fit, quantities, services, site } from "@/content/site";
 
 type Field = "name" | "phone" | "email" | "message" | "agree";
@@ -27,21 +28,64 @@ export function Contact() {
   const [sending, setSending] = useState(false);
   const no = caseStudies.length || clients.length ? "/06" : "/05";
 
-  function onSubmit(ev: FormEvent<HTMLFormElement>) {
+  const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
+  const [done, setDone] = useState(false);
+  const needCaptcha = Boolean(site.turnstileSiteKey);
+
+  async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     if (sending) return; // 중복 제출 방지
     const form = ev.currentTarget;
-    const e = validate(new FormData(form));
+    const fd = new FormData(form);
+    const e = validate(fd);
     setErrors(e);
     if (Object.keys(e).length) {
       setStatus(null);
       form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
       return;
     }
+    if (needCaptcha && !token) {
+      setStatus("스팸 방지 확인이 끝날 때까지 잠시만 기다려주세요.");
+      return;
+    }
     setSending(true);
-    // TODO(B 단계): /api/inquiry 로 전송 → D1 저장 + Turnstile 서버 검증 + 알림 메일
-    setStatus("지금은 미리보기 버전이라 문의가 실제로 접수되지 않습니다. 접수 기능은 다음 단계에서 연결됩니다.");
-    setSending(false);
+    setDone(false);
+    setStatus(null);
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fd.get("name"),
+          company: fd.get("company"),
+          phone: fd.get("phone"),
+          email: fd.get("email"),
+          services: fd.getAll("services"),
+          quantity: fd.get("quantity"),
+          budget: fd.get("budget"),
+          message: fd.get("message"),
+          agree: Boolean(fd.get("agree")),
+          website: fd.get("website"),
+          turnstile: token,
+        }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Errors };
+      if (res.ok && out.ok) {
+        form.reset();
+        setDone(true);
+        setStatus("문의가 접수됐습니다. 영업일 기준 1~2일 안에 연락드리겠습니다.");
+      } else {
+        if (out.errors) setErrors(out.errors);
+        setStatus(out.message ?? "입력 내용을 다시 확인해주세요.");
+      }
+    } catch {
+      setStatus("네트워크 문제로 보내지 못했습니다. 잠시 후 다시 시도해주세요.");
+    } finally {
+      setSending(false);
+      setToken("");
+      setResetKey((k) => k + 1);
+    }
   }
 
   const inv = (k: Field) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
@@ -180,8 +224,18 @@ export function Contact() {
             </label>
             {err("agree")}
           </div>
+          {needCaptcha && (
+            <div className="f f--full">
+              <Turnstile siteKey={site.turnstileSiteKey} onToken={setToken} resetKey={resetKey} />
+            </div>
+          )}
+          {/* 봇 차단용 숨은 칸 (사람에게는 보이지 않음) */}
+          <div className="hp" aria-hidden="true">
+            <label htmlFor="f-website">웹사이트</label>
+            <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           {status && (
-            <p className="form-status" role="status">
+            <p className={`form-status${done ? " is-done" : ""}`} role="status">
               {status}
             </p>
           )}

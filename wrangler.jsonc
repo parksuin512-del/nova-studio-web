@@ -8,5 +8,21 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // 문의 DB. database_id 는 노바가 Cloudflare 에서 D1 을 만든 뒤 받은 값으로 교체
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nova-inquiries",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 공개돼도 괜찮은 설정값. 비밀값(TURNSTILE_SECRET_KEY, RESEND_API_KEY)은 Cloudflare 대시보드 Secret 으로만 넣습니다.
+  "vars": {
+    "NOTIFY_EMAIL": "so0oin@naver.com",
+    "ADMIN_EMAILS": "so0oin@naver.com",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  }
 }

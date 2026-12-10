@@ -10,6 +10,8 @@ export const site = {
     "숏폼 기획, 대본, 현장 촬영, 편집, SNS 채널 운영까지 함께하는 콘텐츠 제작 스튜디오, 노바스튜디오.",
   // 도메인 구매 전에는 미리보기 주소. canonical 은 도메인 확정 후에만 넣습니다.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nova-studio-web.so0oin.workers.dev",
+  // Cloudflare Turnstile 사이트 키 (공개값). 비어 있으면 위젯을 띄우지 않음
+  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "",
   // 실제 카카오톡 채널 주소를 받으면 입력 (빈 값이면 버튼 숨김)
   kakaoUrl: "",
   // 실제 계정 주소를 받으면 입력 (빈 값이면 숨김)
