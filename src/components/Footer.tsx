@@ -31,7 +31,7 @@ export function Footer() {
           </nav>
         </div>
         <a href="#top" className="giant" aria-label="맨 위로">
-          <Logo />
+          <Logo alt="NOVA STUDIO" />
         </a>
         <div className="legal">
           <p>

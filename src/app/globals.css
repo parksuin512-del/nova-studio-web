@@ -119,7 +119,7 @@ a {
   justify-content: space-between;
   height: 76px;
 }
-.nav .logo svg {
+.nav .logo img {
   height: 21px;
   width: auto;
   display: block;
@@ -523,17 +523,119 @@ a:hover .frame .play {
   border-color: var(--color-blue);
   color: #fff;
 }
-.work-grid {
+.work-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+.arrow {
+  width: 48px;
+  height: 48px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  place-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-btn);
+  color: var(--color-ink);
+  font-family: var(--font-latin);
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s var(--ease);
+}
+.arrow:hover:not(:disabled) {
+  border-color: var(--color-blue);
+  background: rgb(11 101 254 / 0.12);
+  transform: translateY(-2px);
+}
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* 슬라이더: 왼쪽은 콘텐츠 라인에 맞추고 오른쪽은 화면 끝까지 */
+.slider {
+  --edge: max(var(--pad), calc((100vw - var(--container-wrap)) / 2 + var(--pad)));
+  display: flex;
   gap: 20px;
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding: 24px var(--edge) 40px;
+  margin: -24px 0 -40px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
-.case {
+.slider::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  flex: 0 0 clamp(220px, 19vw, 272px);
+  scroll-snap-align: start;
+}
+
+/* 푸른 빛 카드 (노바 요청 2026-12-10) */
+.glow-card .frame {
   display: block;
-}
-.case .frame {
+  width: 100%;
   aspect-ratio: 9 / 16;
+  padding: 0;
+  border: 1px solid rgb(76 141 255 / 0.35);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgb(11 101 254 / 0.08),
+    0 18px 48px -22px rgb(11 101 254 / 0.55);
+  transition: box-shadow 0.4s var(--ease), border-color 0.4s, transform 0.3s var(--ease);
+}
+.glow-card .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 58%, rgb(0 0 0 / 0.6)),
+    radial-gradient(120% 60% at 50% 110%, rgb(11 101 254 / 0.28), transparent 70%);
+  transition: opacity 0.4s;
+}
+.glow-card:hover .frame,
+.glow-card.is-playing .frame {
+  border-color: rgb(76 141 255 / 0.7);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgb(11 101 254 / 0.25),
+    0 22px 60px -18px rgb(11 101 254 / 0.75);
+}
+.glow-card .frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.glow-card.is-playing .frame video {
+  opacity: 1;
+}
+.glow-card.is-playing .frame::after {
+  opacity: 0.4;
+}
+.glow-card.is-playing .play {
+  opacity: 0;
+}
+.glow-card:hover .play {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+.glow-card:hover .frame img {
+  transform: none;
+}
+.glow-card:hover .meta h3 {
+  color: var(--color-blue-ink);
 }
 .meta {
   display: flex;
@@ -547,9 +649,6 @@ a:hover .frame .play {
   letter-spacing: -0.02em;
   line-height: 1.4;
   transition: color 0.3s;
-}
-.case:hover .meta h3 {
-  color: var(--color-blue-ink);
 }
 .meta span {
   font-size: 13px;
@@ -998,7 +1097,7 @@ a:hover .frame .play {
   display: block;
   color: var(--color-ink);
 }
-.giant svg {
+.giant img {
   width: 100%;
   height: auto;
   display: block;
@@ -1057,7 +1156,7 @@ a:hover .frame .play {
   .nav .wrap {
     height: 64px;
   }
-  .nav .logo svg {
+  .nav .logo img {
     height: 18px;
   }
   .mobile-menu {
@@ -1138,12 +1237,15 @@ a:hover .frame .play {
     gap: 20px;
     margin-bottom: 40px;
   }
-  .work-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .work-ctrl {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .slider {
     gap: 14px;
   }
-  .work-grid > li:nth-child(5) {
-    display: none;
+  .slide {
+    flex-basis: 62vw;
   }
   .meta {
     gap: 4px;

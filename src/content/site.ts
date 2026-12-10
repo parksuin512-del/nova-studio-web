@@ -35,17 +35,19 @@ export type Work = {
   title: string;
   sub: string;
   image: string;
+  video: string;
   duration: string;
   href: string;
 };
 
 // 영상 속 인물의 포트폴리오 게시 동의를 받은 작업만 공개합니다.
 export const works: Work[] = [
-  { title: "중고차 매물 리뷰 숏츠", sub: "테슬라 모델3", image: "/images/w-tesla.webp", duration: "01:02", href: "#work" },
-  { title: "세무사 인터뷰 숏츠", sub: "AI 부정행위 이슈", image: "/images/w-tax-ai.webp", duration: "00:35", href: "#work" },
-  { title: "세무 기장 메타 광고", sub: "광고 소재", image: "/images/w-tax-ad.webp", duration: "00:43", href: "#work" },
-  { title: "직장인 정보 숏츠", sub: "퇴사 서류 TOP3", image: "/images/w-resign.webp", duration: "00:30", href: "#work" },
-  { title: "병원 대상 정보 숏츠", sub: "원장님 인터뷰", image: "/images/w-clinic.webp", duration: "00:34", href: "#work" },
+  { title: "중고차 매물 리뷰 숏츠", sub: "테슬라 모델3", image: "/images/w-tesla.webp", video: "/videos/w-tesla.mp4", duration: "01:02", href: "#work" },
+  { title: "세무사 인터뷰 숏츠", sub: "AI 부정행위 이슈", image: "/images/w-tax-ai.webp", video: "/videos/w-tax-ai.mp4", duration: "00:35", href: "#work" },
+  { title: "세무 기장 메타 광고", sub: "광고 소재", image: "/images/w-tax-ad.webp", video: "/videos/w-tax-ad.mp4", duration: "00:43", href: "#work" },
+  { title: "직장인 정보 숏츠", sub: "퇴사 서류 TOP3", image: "/images/w-resign.webp", video: "/videos/w-resign.mp4", duration: "00:30", href: "#work" },
+  { title: "병원 대상 정보 숏츠", sub: "원장님 인터뷰", image: "/images/w-clinic.webp", video: "/videos/w-clinic.mp4", duration: "00:34", href: "#work" },
+  { title: "중고차 광고 숏츠", sub: "아반떼 AD", image: "/images/w-avante.webp", video: "/videos/w-avante.mp4", duration: "01:24", href: "#work" },
 ];
 
 export const steps = [

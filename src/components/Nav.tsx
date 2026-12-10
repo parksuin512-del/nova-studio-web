@@ -28,7 +28,7 @@ export function Nav() {
     <header className={`nav${solid ? " is-solid" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
         <a href="#top" className="logo" aria-label="노바스튜디오 처음으로" onClick={close}>
-          <Logo />
+          <Logo alt="NOVA" />
         </a>
         <nav aria-label="주 메뉴" className="desktop">
           <ul>
