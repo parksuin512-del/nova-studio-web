@@ -21,7 +21,7 @@
   --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-latin: var(--font-montserrat), "Pretendard Variable", sans-serif;
 
-  --text-display: clamp(30px, 2.9vw, 42px);
+  --text-display: clamp(34px, 5vw, 72px);
   --text-statement: clamp(30px, 2.9vw, 42px);
   --text-h2: clamp(26px, 2.4vw, 34px);
   --text-body: 17px;
