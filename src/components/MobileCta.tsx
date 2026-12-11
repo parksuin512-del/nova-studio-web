@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { QUICK_OPEN_EVENT } from "./QuickInquiry";
 
 // 모바일 하단 고정 문의 버튼: 첫 화면을 지난 뒤 보이고, 문의 섹션·푸터가 보이면 숨깁니다.
 export function MobileCta() {
@@ -25,7 +26,16 @@ export function MobileCta() {
 
   return (
     <div className={`m-cta${show ? " is-on" : ""}`} aria-hidden={!show}>
-      <Link href="/#contact" className="btn btn--blue" tabIndex={show ? 0 : -1}>
+      <Link
+        href="/#contact"
+        className="btn btn--blue"
+        tabIndex={show ? 0 : -1}
+        onClick={(e) => {
+          // 문의 리모컨을 바로 열기 (스크립트가 없으면 링크대로 문의 섹션으로 이동)
+          e.preventDefault();
+          window.dispatchEvent(new Event(QUICK_OPEN_EVENT));
+        }}
+      >
         프로젝트 문의하기 <span className="arr">→</span>
       </Link>
     </div>

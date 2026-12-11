@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
+import { QuickInquiry } from "@/components/QuickInquiry";
 import { WorkGrid } from "@/components/work/WorkGrid";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function WorkPage() {
       </main>
       <Footer />
       <MobileCta />
+      <QuickInquiry />
     </>
   );
 }

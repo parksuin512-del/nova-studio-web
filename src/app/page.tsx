@@ -10,6 +10,7 @@ import { Pricing } from "@/components/Pricing";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
+import { QuickInquiry } from "@/components/QuickInquiry";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCta />
+      <QuickInquiry />
     </>
   );
 }
