@@ -1,5 +1,5 @@
 // 문의 데이터 규칙: 브라우저와 서버가 같은 기준을 씁니다.
-import { budgets, quantities, services } from "@/content/site";
+import { budgets, planOptions, quantities, services } from "@/content/site";
 
 export const STATUSES = ["신규", "상담 중", "계약 완료", "상담 종료"] as const;
 export type Status = (typeof STATUSES)[number];
@@ -12,6 +12,8 @@ export type InquiryInput = {
   services: string[];
   quantity: string;
   budget: string;
+  /** 희망 패키지 (가격표 선택값, 없으면 '') */
+  plan: string;
   message: string;
 };
 
@@ -42,6 +44,7 @@ export function parseInquiry(raw: Record<string, unknown>): { data: InquiryInput
     services: svc.filter((s) => (services as readonly string[]).includes(s)).slice(0, services.length),
     quantity: (quantities as readonly string[]).includes(String(raw.quantity)) ? String(raw.quantity) : "",
     budget: (budgets as readonly string[]).includes(String(raw.budget)) ? String(raw.budget) : "",
+    plan: planOptions.includes(String(raw.plan)) ? String(raw.plan) : "",
     message: str(raw.message, 2000),
   };
   if (!data.name) errors.name = "이름 또는 담당자명을 적어주세요.";

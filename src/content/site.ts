@@ -198,6 +198,78 @@ export const caseStudies: CaseStudy[] = [];
 // 고객사 로고: 노출 허락 받은 단색 로고만. 비어 있으면 영역 숨김.
 export const clients: { name: string; logo: string }[] = [];
 
+// PRICING 가격표 (노바 요청 2026-12-11). 이름·가격·수량·항목은 여기서만 수정하면 화면·문의폼·관리자에 함께 반영됩니다.
+export type PricingPlan = {
+  id: string;
+  name: string; // 영문 패키지명
+  tagline: string;
+  desc: string;
+  price: string; // 숫자 부분 (만원 단위)
+  count: string; // 제작 수량
+  perUnit: string;
+  listPrice?: string; // 정상가 (취소선)
+  discount?: string; // 할인 혜택
+  features: string[];
+  bonus?: string; // 강조 혜택 (STARTER 에는 넣지 않음)
+  recommended?: boolean;
+  formLabel: string; // 문의폼 '희망 패키지'에 들어가는 값
+};
+const baseFeatures = ["콘텐츠 주제 선정", "대본 작성 및 기획", "전문 장비를 활용한 방문 촬영", "브랜드 맞춤 영상 편집", "SNS 업로드 대행"];
+export const pricingPlans: PricingPlan[] = [
+  {
+    id: "starter",
+    name: "STARTER",
+    tagline: "콘텐츠의 시작",
+    desc: "숏폼 콘텐츠를 처음 시작하는 브랜드를 위한 패키지",
+    price: "60",
+    count: "총 6편",
+    perUnit: "편당 10만원",
+    features: baseFeatures,
+    formLabel: "숏폼 6편 / 60만원",
+  },
+  {
+    id: "growth",
+    name: "GROWTH",
+    tagline: "꾸준한 브랜드 성장",
+    desc: "지속적인 콘텐츠 제작과 채널 성장을 원하는 브랜드를 위한 패키지",
+    price: "120",
+    count: "총 12편",
+    perUnit: "편당 10만원",
+    features: baseFeatures,
+    bonus: "댓글 자동 DM 시스템 무료 구축",
+    recommended: true,
+    formLabel: "숏폼 12편 / 120만원",
+  },
+  {
+    id: "partnership",
+    name: "PARTNERSHIP",
+    tagline: "장기 콘텐츠 파트너",
+    desc: "장기적인 콘텐츠 운영과 브랜딩을 원하는 브랜드를 위한 패키지",
+    price: "300",
+    count: "총 36편",
+    perUnit: "편당 약 8.3만원",
+    listPrice: "360만원",
+    discount: "60만원 할인",
+    features: baseFeatures,
+    bonus: "댓글 자동 DM 시스템 무료 구축",
+    formLabel: "숏폼 36편 / 300만원",
+  },
+];
+export const customProject = {
+  title: "브랜드에 맞는 맞춤형 콘텐츠가 필요하신가요?",
+  text: "유튜브 롱폼, 브랜드 홍보 영상, 기업 인터뷰 등 별도의 콘텐츠 제작은 프로젝트 규모와 목적에 따라 맞춤 견적을 제공합니다.",
+  button: "맞춤 제작 문의하기",
+  formLabel: "맞춤형 콘텐츠 제작",
+};
+export const pricingNotes = [
+  "모든 금액은 VAT 별도입니다.",
+  "출장비는 촬영 지역에 따라 별도로 발생할 수 있습니다.",
+  "제작 일정 및 촬영 횟수는 상담을 통해 협의합니다.",
+  "표시된 가격은 월 구독료가 아닌 패키지 전체 제작 비용입니다.",
+];
+/** 문의폼 '희망 패키지' 선택지 (서버 검증에도 같은 목록 사용) */
+export const planOptions = [...pricingPlans.map((p) => p.formLabel), customProject.formLabel];
+
 export const services = ["숏폼 콘텐츠 제작", "유튜브 롱폼 제작", "광고 영상 제작", "SNS 채널 운영", "아직 잘 모르겠어요"];
 export const quantities = ["1~2편", "3~5편", "6~10편", "월 정기 제작", "아직 미정"];
 export const budgets = ["100만 원 미만", "100~300만 원", "300~500만 원", "500만 원 이상", "상담 후 결정"];

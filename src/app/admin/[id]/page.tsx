@@ -20,6 +20,7 @@ export default async function AdminDetail({ params }: PageProps<"/admin/[id]">) 
     ["회사 / 채널", it.company || "-"],
     ["연락처", formatPhone(it.phone)],
     ["이메일", it.email || "-"],
+    ["희망 패키지", it.plan || "-"],
     ["필요한 서비스", it.services.join(", ") || "-"],
     ["희망 수량", it.quantity || "-"],
     ["예상 예산", it.budget || "-"],

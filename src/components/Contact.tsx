@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { PLAN_EVENT } from "./pricing/PlanButton";
 import { Turnstile } from "./Turnstile";
-import { budgets, caseStudies, clients, fit, quantities, services, site } from "@/content/site";
+import { budgets, caseStudies, clients, fit, planOptions, quantities, services, site } from "@/content/site";
 
 type Field = "name" | "phone" | "email" | "message" | "agree";
 type Errors = Partial<Record<Field, string>>;
@@ -26,13 +27,23 @@ export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
-  const no = caseStudies.length || clients.length ? "/07" : "/06";
+  const no = caseStudies.length || clients.length ? "/08" : "/07";
 
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
   const [captchaFail, setCaptchaFail] = useState(false);
   const [done, setDone] = useState(false);
   const needCaptcha = Boolean(site.turnstileSiteKey);
+  // 가격표에서 누른 패키지를 '희망 패키지'에 자동 선택
+  const [plan, setPlan] = useState("");
+  useEffect(() => {
+    const on = (e: Event) => {
+      const v = String((e as CustomEvent).detail ?? "");
+      if (planOptions.includes(v)) setPlan(v);
+    };
+    window.addEventListener(PLAN_EVENT, on);
+    return () => window.removeEventListener(PLAN_EVENT, on);
+  }, []);
 
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -63,6 +74,7 @@ export function Contact() {
           phone: fd.get("phone"),
           email: fd.get("email"),
           services: fd.getAll("services"),
+          plan: fd.get("plan"),
           quantity: fd.get("quantity"),
           budget: fd.get("budget"),
           message: fd.get("message"),
@@ -74,6 +86,7 @@ export function Contact() {
       const out = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Errors };
       if (res.ok && out.ok) {
         form.reset();
+        setPlan("");
         setDone(true);
         setStatus("문의가 접수됐습니다. 영업일 기준 1~2일 안에 연락드리겠습니다.");
       } else {
@@ -166,6 +179,17 @@ export function Contact() {
               {...inv("email")}
             />
             {err("email")}
+          </div>
+          <div className="f f--full">
+            <label htmlFor="f-plan">
+              희망 패키지 <span className="opt">(선택)</span>
+            </label>
+            <select id="f-plan" name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
+              <option value="">선택해주세요</option>
+              {planOptions.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
           </div>
           <fieldset className="f f--full">
             <legend>

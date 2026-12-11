@@ -1,5 +1,12 @@
 # 변경 기록
 
+## 2026-12-11 PRICING 가격표 섹션 추가 (main 병합 전 노바 승인·원격 D1 SQL 필요)
+- 노바 요청: STARTER 60만원/6편, GROWTH 120만원/12편(추천), PARTNERSHIP 300만원/36편(정상가 360만원 취소선), CUSTOM PROJECT, 안내 4줄
+- 위치: Results 다음, Contact 바로 앞 (/06, Contact /07). 데이터는 site.ts pricingPlans·customProject·pricingNotes, UI는 components/pricing/PlanCard 재사용
+- 버튼 → 문의폼으로 부드럽게 이동 + '희망 패키지' 자동 선택. 서버는 허용 목록 값만 저장 (plan 칸, migrations/0003_plan.sql)
+- plan 저장은 접수 후 별도 UPDATE(try/catch)라 plan 칸이 없어도 문의 접수는 실패하지 않음. 관리자 목록·상세·CSV·알림 메일에 희망 패키지 표시
+- 스크롤 등장 애니메이션은 디자인 규칙(없음)에 따라 넣지 않음, 카드 호버만 적용
+
 ## 2026-12-11 WHY US 비교표 섹션 추가
 - 노바 요청: 채용·노바스튜디오·외주 3열 비교표(비용·전문성·지속성·채널 이해). About 다음, Service 앞 (/03). 이후 섹션 번호 한 칸씩 밀림
 - 문구는 site.ts compareCols/compareRows (노바가 추후 직접 수정 예정). 경쟁사 문장은 그대로 쓰지 않고 새로 작성

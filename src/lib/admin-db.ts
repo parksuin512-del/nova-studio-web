@@ -18,7 +18,7 @@ async function db() {
   return env.DB;
 }
 
-const COLS = "id, created_at, name, company, phone, email, services, quantity, budget, message, status, memo, updated_at, notify";
+const COLS = "id, created_at, name, company, phone, email, services, quantity, budget, message, status, memo, updated_at, notify, plan";
 
 export const isStatus = (v: unknown): v is Status => (STATUSES as readonly string[]).includes(String(v));
 

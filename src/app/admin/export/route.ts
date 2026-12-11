@@ -15,11 +15,11 @@ export async function GET(req: Request) {
   if (!(await getAdmin())) return new Response("권한이 없습니다.", { status: 403 });
   const u = new URL(req.url);
   const items = await allForExport({ q: u.searchParams.get("q") ?? "", status: u.searchParams.get("status") ?? "" });
-  const head = ["번호", "접수 일시", "상태", "이름", "회사/채널", "연락처", "이메일", "서비스", "수량", "예산", "문의 내용", "메모"];
+  const head = ["번호", "접수 일시", "상태", "이름", "회사/채널", "연락처", "이메일", "희망 패키지", "서비스", "수량", "예산", "문의 내용", "메모"];
   const lines = [head.map(cell).join(",")];
   for (const it of items) {
     lines.push(
-      [String(it.id), formatKST(it.created_at), it.status, it.name, it.company, formatPhone(it.phone), it.email, it.services.join(" / "), it.quantity, it.budget, it.message, it.memo]
+      [String(it.id), formatKST(it.created_at), it.status, it.name, it.company, formatPhone(it.phone), it.email, it.plan, it.services.join(" / "), it.quantity, it.budget, it.message, it.memo]
         .map(cell)
         .join(","),
     );

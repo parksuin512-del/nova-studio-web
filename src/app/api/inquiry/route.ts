@@ -32,6 +32,7 @@ async function notify(env: CloudflareEnv, id: number, d: InquiryInput): Promise<
     `회사/채널: ${d.company || "-"}`,
     `연락처: ${formatPhone(d.phone)}`,
     `이메일: ${d.email || "-"}`,
+    `희망 패키지: ${d.plan || "-"}`,
     `서비스: ${d.services.join(", ") || "-"}`,
     `수량: ${d.quantity || "-"} / 예산: ${d.budget || "-"}`,
     "",
@@ -118,6 +119,15 @@ export async function POST(req: Request) {
     .first<{ id: number }>();
 
   if (!row) return json({ ok: false, message: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해주세요." }, 500);
+
+  // 희망 패키지는 따로 기록: DB에 plan 칸이 아직 없어도 문의 접수는 실패하지 않게
+  if (data.plan) {
+    try {
+      await env.DB.prepare("UPDATE inquiries SET plan = ? WHERE id = ?").bind(data.plan, row.id).run();
+    } catch {
+      console.error(`희망 패키지 기록 실패 #${row.id} (plan 칸 확인 필요)`);
+    }
+  }
 
   // 응답 전에 메일까지 처리 (백그라운드 처리 시 중간에 끊기는 경우를 배제). 메일이 실패해도 접수는 성공
   let result: NotifyResult = "failed";

@@ -117,7 +117,10 @@ export default async function AdminList({ searchParams }: PageProps<"/admin">) {
                 </td>
                 <td>{it.company || "-"}</td>
                 <td>{formatPhone(it.phone)}</td>
-                <td>{it.services.join(", ") || "-"}</td>
+                <td>
+                  {it.plan && <b className="plan-tag-admin">{it.plan}</b>}
+                  {it.services.join(", ") || (it.plan ? "" : "-")}
+                </td>
               </tr>
             ))}
           </tbody>

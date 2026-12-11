@@ -6,6 +6,7 @@ import { Compare } from "@/components/Compare";
 import { Services } from "@/components/Services";
 import { Process } from "@/components/Process";
 import { Results } from "@/components/Results";
+import { Pricing } from "@/components/Pricing";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
@@ -25,6 +26,7 @@ export default function Home() {
         <Services />
         <Process />
         <Results />
+        <Pricing />
         <Contact />
       </main>
       <Footer />
