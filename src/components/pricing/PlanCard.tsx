@@ -1,4 +1,4 @@
-import type { PricingPlan } from "@/content/site";
+import { pricingPromo, type PricingPlan } from "@/content/site";
 import { PlanButton } from "./PlanButton";
 
 // 패키지 카드 1장. 세 카드가 같은 구조라 가격·버튼 위치가 나란히 맞습니다.
@@ -13,8 +13,9 @@ export function PlanCard({ p }: { p: PricingPlan }) {
       </div>
       <div className="plan-price">
         {/* 정상가 줄은 모든 카드에 자리를 잡아 가격 높이를 맞춥니다 */}
-        <p className="plan-list" aria-hidden={!p.listPrice}>
-          {p.listPrice ? (
+        <p className="plan-list">
+          {pricingPromo && <span className="plan-promo">{pricingPromo}</span>}
+          {p.listPrice && (
             <>
               <s>
                 <span className="sr-only">정상가 </span>
@@ -22,8 +23,6 @@ export function PlanCard({ p }: { p: PricingPlan }) {
               </s>
               <span className="plan-off">{p.discount}</span>
             </>
-          ) : (
-            " "
           )}
         </p>
         <p className="plan-amount">

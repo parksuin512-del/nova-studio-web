@@ -2578,3 +2578,14 @@ a:hover .frame .play {
     display: none;
   }
 }
+.plan-promo {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-3);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+}

@@ -261,7 +261,10 @@ export const customProject = {
   button: "맞춤 제작 문의하기",
   formLabel: "맞춤형 콘텐츠 제작",
 };
+/** 가격 옆 표시 (빈 문자열이면 숨김). 정상가로 바꿀 때 "" 로 */
+export const pricingPromo = "오픈 기념가";
 export const pricingNotes = [
+  "오픈 기념가는 기간 한정이며, 종료 전 미리 안내드립니다.",
   "모든 금액은 VAT 별도입니다.",
   "출장비는 촬영 지역에 따라 별도로 발생할 수 있습니다.",
   "제작 일정 및 촬영 횟수는 상담을 통해 협의합니다.",
