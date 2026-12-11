@@ -2205,3 +2205,115 @@ a:hover .frame .play {
     transform: none;
   }
 }
+
+/* ---------- WHY US 비교표 (2026-12-11) ---------- */
+.compare {
+  border-top: 1px solid var(--color-line);
+}
+.cmp {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1.1fr 1fr;
+  margin-top: 64px;
+}
+.cmp-col {
+  display: grid;
+  grid-template-rows: 104px repeat(4, minmax(84px, auto));
+}
+.cmp-head {
+  padding: 28px 24px 0;
+}
+.cmp-head h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cmp-head .en {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-latin);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.cmp-cell {
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.cmp-labels .cmp-cell {
+  color: var(--color-ink);
+  font-weight: 600;
+  padding-left: 0;
+}
+.cmp-k {
+  display: none;
+}
+.cmp-col.is-pick {
+  position: relative;
+  background: var(--color-bg-2);
+  border: 1px solid var(--color-blue);
+  border-radius: var(--radius-btn);
+  box-shadow: 0 30px 90px -30px rgb(11 101 254 / 0.55);
+}
+.cmp-col.is-pick::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-blue);
+}
+.cmp-col.is-pick .cmp-head .en {
+  color: var(--color-blue-ink);
+}
+.cmp-col.is-pick .cmp-cell {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.cmp-col.is-pick .cmp-cell:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 900px) {
+  .cmp {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .cmp-labels {
+    display: none;
+  }
+  .cmp-col {
+    grid-template-rows: none;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-btn);
+  }
+  .cmp-col.is-pick {
+    order: -1;
+  }
+  .cmp-head {
+    padding: 22px 20px 14px;
+  }
+  .cmp-cell {
+    display: block;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  .cmp-cell:last-child {
+    border-bottom: 0;
+  }
+  .cmp-k {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .cmp-col.is-pick .cmp-k {
+    color: var(--color-blue-ink);
+  }
+}

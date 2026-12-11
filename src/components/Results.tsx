@@ -8,7 +8,7 @@ export function Results() {
     <section className="sec" id="results" aria-labelledby="results-title">
       <div className="wrap">
         <p className="idx">
-          <b>/05</b>Results
+          <b>/06</b>Results
         </p>
         <h2 className="h2" id="results-title">
           영상이 끝난 뒤에

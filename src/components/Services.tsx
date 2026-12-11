@@ -7,7 +7,7 @@ export function Services() {
         <div className="svc-head">
           <div>
             <p className="idx">
-              <b>/03</b>Service
+              <b>/04</b>Service
             </p>
             <h2 className="h2" id="service-title">
               필요한 것만 골라

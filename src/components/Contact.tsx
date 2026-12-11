@@ -26,7 +26,7 @@ export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
-  const no = caseStudies.length || clients.length ? "/06" : "/05";
+  const no = caseStudies.length || clients.length ? "/07" : "/06";
 
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);

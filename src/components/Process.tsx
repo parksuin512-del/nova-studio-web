@@ -6,7 +6,7 @@ export function Process() {
     <section className="sec process" id="process" aria-labelledby="process-title">
       <div className="wrap">
         <p className="idx">
-          <b>/04</b>Process
+          <b>/05</b>Process
         </p>
         <h2 className="h2" id="process-title">
           한 팀이 처음부터
