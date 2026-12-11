@@ -23,9 +23,14 @@ export default async function ClientDetail({ params }: PageProps<"/admin/clients
       <Link href="/admin/clients" className="admin-back">
         ← 고객 목록
       </Link>
-      <h1>
-        {c.company} <small>{c.username}</small>
-      </h1>
+      <div className="pa-head">
+        <h1>
+          {c.company} <small>{c.username}</small>
+        </h1>
+        <Link href={`/admin/clients/${id}/preview`} className="btn btn--line">
+          고객 화면 미리보기 →
+        </Link>
+      </div>
       <div className="admin-cols">
         <section>
           <h2>등록 영상 {videos.length}편</h2>

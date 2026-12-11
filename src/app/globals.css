@@ -3195,3 +3195,22 @@ a:hover .frame .play {
     grid-template-columns: 1fr;
   }
 }
+
+/* 관리자: 고객 화면 미리보기 */
+.pa-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pa-preview-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-color: var(--color-blue);
+}
+.pa-preview-bar a {
+  color: var(--color-blue-ink);
+}
