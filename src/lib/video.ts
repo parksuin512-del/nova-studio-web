@@ -47,3 +47,36 @@ export const fmtDate = (s: string) => (isDate(s) ? s.replace(/-/g, ".") : s);
 
 /** 한국 시간 기준 오늘 (YYYY-MM-DD) */
 export const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+
+/** 인스타그램 게시물 코드 추출 (reel, reels, p, tv) */
+export function instagramCode(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)instagram\.com$/.test(u.hostname)) return null;
+    const m = u.pathname.match(/^\/(?:[A-Za-z0-9._]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]{5,40})/);
+    return m ? m[2] : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 공식 임베드용 정규 주소 */
+export const instagramPermalink = (code: string) => `https://www.instagram.com/reel/${code}/`;
+
+/** 주소로 채널 자동 판별 */
+export function channelOf(url: string): (typeof VIDEO_CHANNELS)[number] {
+  if (instagramCode(url)) return "인스타 릴스";
+  if (youtubeId(url)) return /\/shorts\//.test(url) ? "유튜브 쇼츠" : "유튜브";
+  try {
+    if (/(^|\.)tiktok\.com$/.test(new URL(url).hostname)) return "틱톡";
+  } catch {}
+  return "기타";
+}
+
+/** 저장용 주소 정리: 인스타는 추적 파라미터를 떼고 정규 주소로 (중복 판별용) */
+export function normalizeUrl(raw: string): string | null {
+  const url = safeUrl(raw);
+  if (!url) return null;
+  const ig = instagramCode(url);
+  return ig ? instagramPermalink(ig) : url;
+}

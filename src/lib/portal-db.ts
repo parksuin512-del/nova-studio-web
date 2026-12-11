@@ -69,6 +69,22 @@ export async function addVideo(v: { userId: number; title: string; url: string; 
     .run();
 }
 
+/** 이 고객에게 이미 등록된 주소 목록 (중복 등록 방지) */
+export async function videoUrls(userId: number) {
+  const r = await (await db()).prepare("SELECT url FROM client_videos WHERE user_id = ?").bind(userId).all<{ url: string }>();
+  return new Set(r.results.map((x) => x.url));
+}
+
+export async function addVideos(rows: { userId: number; title: string; url: string; channel: string; uploadedAt: string }[]) {
+  if (!rows.length) return;
+  const d = await db();
+  await d.batch(
+    rows.map((v) =>
+      d.prepare("INSERT INTO client_videos (user_id, title, url, channel, uploaded_at) VALUES (?, ?, ?, ?, ?)").bind(v.userId, v.title, v.url, v.channel, v.uploadedAt),
+    ),
+  );
+}
+
 export async function deleteVideo(id: number, userId: number) {
   await (await db()).prepare("DELETE FROM client_videos WHERE id = ? AND user_id = ?").bind(id, userId).run();
 }

@@ -3,8 +3,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAccessEmail, getAdmin } from "@/lib/access";
 import { adminCount, hashPassword, passwordProblem, setPassword, tempPassword, usernameProblem } from "@/lib/auth";
-import { addVideo, createUser, deleteClient, deleteVideo, getClient, unlockUser, updateClient, usernameTaken } from "@/lib/portal-db";
-import { isDate, safeUrl, VIDEO_CHANNELS } from "@/lib/video";
+import { addVideos, createUser, deleteClient, deleteVideo, getClient, unlockUser, updateClient, usernameTaken, videoUrls } from "@/lib/portal-db";
+import { channelOf, isDate, kstToday, normalizeUrl } from "@/lib/video";
 
 export type AdminFormState = { message?: string; ok?: boolean; username?: string; temp?: string } | undefined;
 
@@ -96,21 +96,42 @@ export async function deleteClientAction(fd: FormData) {
   redirect("/admin/clients?deleted=1");
 }
 
+/** 영상 등록: 주소만 붙여넣기 (여러 줄 가능). 제목은 선택, 날짜는 비우면 오늘, 채널은 주소로 자동 판별 */
 export async function addVideoAction(_p: AdminFormState, fd: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const userId = idOf(fd, "user_id");
-  const url = safeUrl(str(fd, "url", 500));
+  const raw = String(fd.get("urls") ?? "").slice(0, 20_000);
   const title = str(fd, "title", 100);
-  const channel = str(fd, "channel", 20);
-  const date = str(fd, "uploaded_at", 10);
-  if (!url) return { message: "https:// 로 시작하는 영상 링크를 넣어주세요." };
-  if (!title) return { message: "제목을 적어주세요." };
-  if (!(VIDEO_CHANNELS as readonly string[]).includes(channel)) return { message: "채널을 골라주세요." };
+  const date = str(fd, "uploaded_at", 10) || kstToday();
   if (!isDate(date)) return { message: "업로드일을 확인해주세요." };
   if (!(await getClient(userId))) return { message: "고객을 찾을 수 없습니다." };
-  await addVideo({ userId, title, url, channel, uploadedAt: date });
+  const lines = raw.split(/\s+/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return { message: "영상 주소를 붙여넣어 주세요." };
+  if (lines.length > 50) return { message: "한 번에 50개까지 등록할 수 있어요." };
+  const have = await videoUrls(userId);
+  const rows: Parameters<typeof addVideos>[0] = [];
+  let bad = 0;
+  let dup = 0;
+  for (const l of lines) {
+    const url = normalizeUrl(l);
+    if (!url) {
+      bad++;
+      continue;
+    }
+    if (have.has(url)) {
+      dup++;
+      continue;
+    }
+    have.add(url);
+    rows.push({ userId, url, title: lines.length === 1 ? title : "", channel: channelOf(url), uploadedAt: date });
+  }
+  await addVideos(rows);
   revalidatePath(`/admin/clients/${userId}`);
-  return { ok: true, message: `"${title}" 등록했어요. 고객 화면에 바로 표시됩니다.` };
+  const parts = [];
+  if (rows.length) parts.push(`${rows.length}개 등록했어요. 고객 화면에 바로 표시됩니다.`);
+  if (dup) parts.push(`${dup}개는 이미 등록된 주소라 건너뛰었어요.`);
+  if (bad) parts.push(`${bad}개는 https:// 로 시작하는 주소가 아니라 뺐어요.`);
+  return { ok: rows.length > 0, message: parts.join(" ") };
 }
 
 export async function deleteVideoAction(fd: FormData) {

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { listVideos } from "@/lib/portal-db";
-import { fmtDate, kstToday, thumbOf } from "@/lib/video";
+import { fmtDate, instagramCode, instagramPermalink, kstToday, thumbOf } from "@/lib/video";
+import { ReelGrid } from "@/components/portal/ReelGrid";
 import { logoutAction } from "@/app/login/actions";
 
 export const metadata: Metadata = {
@@ -25,6 +26,12 @@ export default async function ClientPage() {
   const thisMonth = videos.filter((v) => v.uploaded_at.startsWith(ym)).length;
   const remain = u.contract_qty != null ? Math.max(0, u.contract_qty - videos.length) : null;
   const newest = videos[0]?.id;
+  // 인스타 릴스는 공식 미리보기로, 나머지는 썸네일 카드로
+  const reels = videos.flatMap((v) => {
+    const code = instagramCode(v.url);
+    return code ? [{ id: v.id, title: v.title, uploaded_at: v.uploaded_at, permalink: instagramPermalink(code) }] : [];
+  });
+  const others = videos.filter((v) => !instagramCode(v.url));
   const stats: [string, string | number, boolean?][] = [
     ["전체 영상", videos.length],
     ["이번 달", thisMonth, true],
@@ -64,12 +71,27 @@ export default async function ClientPage() {
             </div>
           ))}
         </section>
-        <h2 className="pc-h2">업로드된 영상</h2>
-        {videos.length === 0 ? (
-          <p className="admin-empty">아직 등록된 영상이 없어요. 업로드되면 여기에 바로 표시됩니다.</p>
-        ) : (
+        {videos.length === 0 && (
+          <>
+            <h2 className="pc-h2">업로드된 영상</h2>
+            <p className="admin-empty">아직 등록된 영상이 없어요. 업로드되면 여기에 바로 표시됩니다.</p>
+          </>
+        )}
+        {reels.length > 0 && (
+          <>
+            <h2 className="pc-h2">
+              인스타 릴스 <small>{reels.length}편</small>
+            </h2>
+            <ReelGrid reels={reels} newestId={newest} />
+          </>
+        )}
+        {others.length > 0 && (
+          <>
+          <h2 className="pc-h2">
+            {reels.length > 0 ? "그 밖의 영상" : "업로드된 영상"} <small>{others.length}편</small>
+          </h2>
           <ul className="pc-grid">
-            {videos.map((v) => {
+            {others.map((v) => {
               const th = thumbOf(v.url);
               return (
                 <li key={v.id}>
@@ -79,7 +101,7 @@ export default async function ClientPage() {
                       {v.id === newest && <span className="pc-new">NEW</span>}
                     </div>
                     <div className="pc-meta">
-                      <b>{v.title}</b>
+                      <b>{v.title || v.channel || "영상"}</b>
                       <span>
                         {fmtDate(v.uploaded_at)}
                         {v.channel && ` · ${v.channel}`}
@@ -91,6 +113,7 @@ export default async function ClientPage() {
               );
             })}
           </ul>
+          </>
         )}
       </main>
     </div>

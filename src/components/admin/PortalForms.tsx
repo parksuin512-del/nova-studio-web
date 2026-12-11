@@ -8,7 +8,6 @@ import {
   setupAdminAction,
   type AdminFormState,
 } from "@/app/admin/clients/actions";
-import { kstToday, VIDEO_CHANNELS } from "@/lib/video";
 
 function Msg({ s }: { s: AdminFormState }) {
   if (!s?.message) return null;
@@ -121,34 +120,31 @@ export function AddVideoForm({ userId }: { userId: number }) {
   useEffect(() => {
     if (s?.ok) ref.current?.reset();
   }, [s]);
-  const today = kstToday();
   return (
     <form className="pa-form-grid" action={action} ref={ref}>
       <input type="hidden" name="user_id" value={userId} />
       <div className="f f--full">
-        <label htmlFor="v-url">영상 링크 *</label>
-        <input id="v-url" name="url" type="url" placeholder="https://youtube.com/shorts/..." maxLength={500} required />
-      </div>
-      <div className="f f--full">
-        <label htmlFor="v-title">제목 *</label>
-        <input id="v-title" name="title" placeholder="예: 말리부 검차" maxLength={100} required />
-      </div>
-      <div className="f">
-        <label htmlFor="v-ch">채널</label>
-        <select id="v-ch" name="channel" defaultValue={VIDEO_CHANNELS[0]}>
-          {VIDEO_CHANNELS.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
+        <label htmlFor="v-urls">릴스·영상 주소 *</label>
+        <textarea
+          id="v-urls"
+          name="urls"
+          rows={4}
+          placeholder={"https://www.instagram.com/reel/...\n여러 개는 한 줄에 하나씩 붙여넣으세요"}
+          required
+        />
       </div>
       <div className="f">
-        <label htmlFor="v-date">업로드일</label>
-        <input id="v-date" name="uploaded_at" type="date" defaultValue={today} required />
+        <label htmlFor="v-title">제목 (선택, 1개 등록할 때만)</label>
+        <input id="v-title" name="title" placeholder="비워도 돼요" maxLength={100} />
       </div>
-      <p className="pc-note f--full">유튜브 링크는 썸네일이 자동으로 붙어요. 인스타·틱톡은 기본 이미지로 표시됩니다.</p>
+      <div className="f">
+        <label htmlFor="v-date">업로드일 (비우면 오늘)</label>
+        <input id="v-date" name="uploaded_at" type="date" />
+      </div>
+      <p className="pc-note f--full">인스타·유튜브·틱톡은 주소를 보고 채널이 자동으로 정해져요. 이미 등록한 주소는 건너뜁니다.</p>
       <Msg s={s} />
       <button className="btn btn--blue f--full" type="submit" disabled={pending}>
-        영상 등록하기 <span className="arr">→</span>
+        등록하기 <span className="arr">→</span>
       </button>
     </form>
   );

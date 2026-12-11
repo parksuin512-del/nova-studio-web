@@ -3132,3 +3132,66 @@ a:hover .frame .play {
     padding: 36px 22px 28px;
   }
 }
+
+/* 인스타 릴스 (공식 임베드) */
+.pc-reels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(326px, 1fr));
+  gap: 20px;
+  list-style: none;
+  align-items: start;
+}
+.pc-reel {
+  min-width: 0;
+}
+.pc-reel-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.pc-reel-meta b {
+  color: var(--color-ink);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pc-new--inline {
+  position: static;
+}
+.pc-reel .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+}
+/* 임베드가 뜨기 전 / 차단됐을 때 보이는 자리 */
+.pc-reel blockquote.instagram-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(160deg, var(--color-bg-3), var(--color-bg-2));
+  border: 1px solid var(--color-line);
+}
+.pc-reel blockquote.instagram-media a {
+  color: var(--color-blue-ink);
+  font-size: 14px;
+}
+.pc-more {
+  margin: 24px auto 0;
+  display: flex;
+}
+.pl-out {
+  color: var(--color-blue-ink);
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .pc-reels {
+    grid-template-columns: 1fr;
+  }
+}

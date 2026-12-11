@@ -49,7 +49,7 @@ export default async function ClientDetail({ params }: PageProps<"/admin/clients
                     <td>{fmtDate(v.uploaded_at)}</td>
                     <td>
                       <a href={v.url} target="_blank" rel="noopener noreferrer">
-                        {v.title}
+                        {v.title || v.url.replace(/^https:\/\/(www\.)?/, "").slice(0, 40)}
                       </a>
                     </td>
                     <td>{v.channel}</td>
