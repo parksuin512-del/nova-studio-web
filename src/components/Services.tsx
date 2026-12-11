@@ -16,7 +16,7 @@ export function Services() {
             </h2>
           </div>
           <p className="lead">
-            제작 비용은 영상 길이, 수량, 촬영 여부에 따라 달라집니다. 상황을 들은 뒤 맞는 구성으로 안내드립니다.
+            숏폼 패키지 가격은 아래 가격표에서 바로 확인하실 수 있습니다. 롱폼·광고처럼 규모가 다른 작업은 상황을 들은 뒤 맞춤 견적으로 안내드립니다.
           </p>
         </div>
         <ul className="svc-list">
@@ -35,8 +35,8 @@ export function Services() {
           ))}
         </ul>
         <div className="svc-cta">
-          <a href="#contact" className="btn btn--blue">
-            견적 문의하기 <span className="arr">→</span>
+          <a href="#pricing" className="btn btn--blue">
+            패키지 가격 보기 <span className="arr">→</span>
           </a>
         </div>
       </div>
