@@ -1,5 +1,9 @@
 # 변경 기록
 
+## 2026-12-11 Process 3D 아이콘
+- 노바 요청: 사진 대신 화이트 클레이 + 블루 포인트 3D 아이콘 5개(전구·종이와 펜·카메라·모니터·그래프와 하트). three.js로 직접 렌더, p3-*.webp (장당 약 10KB)
+- 원본 렌더·씬 파일: /mnt/project-files/design/process-3d/ (index.html 수정 후 다시 렌더 가능)
+
 ## 2026-12-11 PRICING 가격표 섹션 추가 (main 병합 전 노바 승인·원격 D1 SQL 필요)
 - 노바 요청: STARTER 60만원/6편, GROWTH 120만원/12편(추천), PARTNERSHIP 300만원/36편(정상가 360만원 취소선), CUSTOM PROJECT, 안내 4줄
 - 위치: Results 다음, Contact 바로 앞 (/06, Contact /07). 데이터는 site.ts pricingPlans·customProject·pricingNotes, UI는 components/pricing/PlanCard 재사용
