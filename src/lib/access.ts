@@ -1,6 +1,7 @@
 // 관리자 인증: Cloudflare Access 가 1차로 막고, 서버에서 Access 토큰(JWT)을 한 번 더 검증합니다.
 import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { currentUser } from "./auth";
 
 type Jwk = JsonWebKey & { kid: string };
 let certCache: { at: number; keys: Jwk[] } | null = null;
@@ -42,8 +43,15 @@ async function verify(token: string, team: string, aud: string): Promise<string 
   return claims.email ?? null;
 }
 
-/** 관리자면 이메일을, 아니면 null 을 돌려줍니다. 설정이 비어 있으면 무조건 거부(로컬 개발 예외). */
+/** 관리자면 아이디(자체 로그인) 또는 이메일(Cloudflare Access)을, 아니면 null. */
 export async function getAdmin(): Promise<string | null> {
+  const u = await currentUser();
+  if (u?.role === "admin") return u.username;
+  return getAccessEmail();
+}
+
+/** Cloudflare Access 로 인증된 관리자 이메일. 설정이 비어 있으면 무조건 거부(로컬 개발 예외). */
+export async function getAccessEmail(): Promise<string | null> {
   const { env } = await getCloudflareContext({ async: true });
   const h = await headers();
   // 로컬 테스트 전용: .dev.vars 에 ADMIN_DEV_BYPASS=1 이고 localhost 로 접속한 경우만 통과
