@@ -2249,25 +2249,37 @@ a:hover .frame .play {
   .statement p {
     font-size: 16px;
   }
+  /* 모바일 2열: 1/2, 3/4, 5는 가운데 (노바 요청 2026-12-12) */
   .steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    row-gap: 36px;
     margin-top: 48px;
   }
   .step,
   .step + .step {
-    padding: 28px 0 0;
+    padding: 24px 0 0;
     border-left: 0;
   }
-  .step + .step {
-    margin-top: 20px;
+  .step:nth-child(n + 3) {
     border-top: 1px solid var(--color-line);
+  }
+  .step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
   }
   .step h3 {
     font-size: 20px;
   }
+  .step p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
   .step .frame {
     height: auto;
-    aspect-ratio: 4 / 3;
+    /* 원본 이미지 비율(4:5) 그대로, 잘림 없음 */
+    aspect-ratio: 4 / 5;
   }
   .step::before {
     display: none;
