@@ -1802,6 +1802,111 @@ a:hover .frame .play {
   border-color: #ff6b5e;
   color: #ff8a80;
 }
+
+/* 문의 목록 선택 삭제 */
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.admin-bar .admin-count {
+  margin-bottom: 0;
+}
+.admin-bar .admin-count b {
+  color: var(--color-blue-ink);
+  font-weight: 600;
+}
+.admin-bulk-del {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.admin-bulk-del:not(:disabled):hover,
+.btn--danger:hover {
+  border-color: #ff6b5e;
+  color: #ff8a80;
+}
+.admin-bulk-del:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.admin-table .ck {
+  width: 44px;
+  padding-right: 0;
+}
+.admin-table input[type="checkbox"],
+.admin-dialog input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.admin-table tr.is-sel td {
+  background: rgb(11 101 254 / 0.08);
+}
+.admin-dialog {
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  width: min(440px, calc(100vw - 40px));
+  box-shadow: 0 40px 120px -30px rgb(11 101 254 / 0.45);
+}
+.admin-dialog::backdrop {
+  background: rgb(10 10 10 / 0.82);
+  backdrop-filter: blur(4px);
+}
+.admin-dialog h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.admin-dialog p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.admin-dialog ul {
+  list-style: none;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--color-line);
+}
+.admin-dialog li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+}
+.admin-dialog li small,
+.admin-dialog li.more {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.admin-dialog-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+.admin-dialog-btns .btn {
+  min-height: 44px;
+}
+.btn--danger {
+  background: transparent;
+  border-color: #ff8a80;
+  color: #ff8a80;
+}
+.btn--danger:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 @media (max-width: 760px) {
   .admin-stats {
     grid-template-columns: repeat(3, 1fr);
@@ -1829,6 +1934,31 @@ a:hover .frame .play {
     grid-column: 1 / -1;
     color: var(--color-ink-2);
     font-size: 14px;
+  }
+  /* 체크박스 칸이 있는 목록: 왼쪽에 체크박스 고정 */
+  .admin-table.has-check tr {
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+  }
+  .admin-table.has-check td.ck {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: auto;
+    padding-top: 4px;
+  }
+  .admin-table.has-check td:nth-child(n + 4) {
+    grid-column: 2 / -1;
+  }
+  .admin-table.has-check td:nth-child(4) {
+    color: var(--color-ink);
+    font-size: inherit;
+  }
+  .admin-table tr.is-sel {
+    background: rgb(11 101 254 / 0.08);
+  }
+  .admin-table tr.is-sel td {
+    background: none;
   }
   .admin-cols {
     grid-template-columns: 1fr;

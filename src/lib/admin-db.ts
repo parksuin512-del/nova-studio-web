@@ -107,6 +107,14 @@ export async function deleteInquiry(id: number) {
   await (await db()).prepare("DELETE FROM inquiries WHERE id = ?").bind(id).run();
 }
 
+/** 여러 건 한 번에 삭제. 호출 전에 id 검증(양의 정수, 최대 100개)을 마쳐야 합니다. */
+export async function deleteInquiries(ids: number[]) {
+  if (ids.length === 0) return 0;
+  const marks = ids.map(() => "?").join(",");
+  const r = await (await db()).prepare(`DELETE FROM inquiries WHERE id IN (${marks})`).bind(...ids).run();
+  return r.meta.changes ?? ids.length;
+}
+
 export async function allForExport(query: ListQuery) {
   const d = await db();
   const { sql, args } = where(query);
