@@ -2249,37 +2249,46 @@ a:hover .frame .play {
   .statement p {
     font-size: 16px;
   }
-  /* 모바일 2열: 1/2, 3/4, 5는 가운데 (노바 요청 2026-12-12) */
+  /* 모바일 가로형 1열: 왼쪽 글, 오른쪽 아이콘 (노바 요청 2026-12-12) */
   .steps {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
-    row-gap: 36px;
+    grid-template-columns: 1fr;
+    row-gap: 0;
     margin-top: 48px;
   }
   .step,
   .step + .step {
-    padding: 24px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 104px;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 24px 0;
     border-left: 0;
   }
-  .step:nth-child(n + 3) {
+  .step + .step {
     border-top: 1px solid var(--color-line);
   }
-  .step:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 8px);
+  .step > :not(.frame) {
+    grid-column: 1;
   }
   .step h3 {
     font-size: 20px;
+    margin-top: 8px;
   }
   .step p {
     font-size: 15px;
-    margin-bottom: 20px;
+    margin: 10px 0 0;
   }
   .step .frame {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    width: 104px;
     height: auto;
+    margin: 0;
     /* 원본 이미지 비율(4:5) 그대로, 잘림 없음 */
     aspect-ratio: 4 / 5;
+    background: transparent;
   }
   .step::before {
     display: none;
